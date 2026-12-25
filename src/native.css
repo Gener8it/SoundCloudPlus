@@ -1,0 +1,216 @@
+html.scdesk{--d-base:#101012;--d-panel:#19191d;--d-line:#2b2c31;--d-fg:#f9f9fa;--d-grey:#aaaab1;--d-hot:#ff6a30;--d-side:222px;--d-head:74px;--d-foot:92px;--d-gap:clamp(22px,2.7vw,50px);--d-slot:calc(20% - 16px);background:var(--d-base)!important;scrollbar-color:#71717666 var(--d-base);scrollbar-width:thin;scroll-padding-block:var(--d-head) var(--d-foot)}
+html.scdesk.dlight{--d-base:#faf9f7;--d-panel:#f1f0ed;--d-line:#dedddb;--d-fg:#1c1c1f;--d-grey:#68686f;--d-hot:#c84108;color-scheme:light}
+html.scdesk.compact{--d-slot:calc(16.66667% - 16.6667px);--d-side:195px;--d-foot:81px;--d-gap:22px}
+.scdesk body,.scdesk #app{background:var(--d-base)!important;min-width:0!important;width:auto!important;max-width:none!important;margin:0!important}
+.scdesk body{padding-bottom:calc(var(--d-foot) + 35px)!important}
+.scdesk #app{margin-left:var(--d-side)!important;color:var(--d-fg)}
+.scdesk #app>.l-container.l-content{width:auto!important;max-width:none!important;min-width:0!important;padding:calc(var(--d-head) + 7px) var(--d-gap) 15px!important;margin:0!important;display:flex;flex-direction:column;box-sizing:border-box}
+.scdesk #app>.l-container>.l-product-banners{order:8;margin:24px 0!important;max-width:100%}
+.scdesk #content{min-width:0;max-width:100%;margin:0!important}
+.scdesk #app header.header{position:fixed!important;top:0!important;left:var(--d-side)!important;right:0!important;transform:none!important;display:flex!important;align-items:center;width:auto!important;min-width:0!important;height:var(--d-head)!important;background:var(--d-base)!important;color:var(--d-fg)!important;border-bottom:0!important;z-index:1000}
+.scdesk .header__inner{display:flex!important;align-items:center!important;gap:14px;width:100%!important;max-width:none!important;min-width:0!important;box-sizing:border-box!important;margin:0!important;padding:0 var(--d-gap)!important}
+.scdesk .header__inner:before,.scdesk .header__inner:after,.scdesk .header__left,.scdesk .header__upsellWrapper,.scdesk .header__forArtistsButton{display:none!important}
+.scdesk .header__middle{flex:1;min-width:0;max-width:560px;margin:0!important}
+.scdesk .header__right{display:flex!important;align-items:center;justify-content:flex-end;float:none!important;margin-left:auto;flex-shrink:0}
+.scdesk .header__search,.scdesk .headerSearch{margin:0!important;padding:0!important}
+.scdesk .headerSearch__input{width:100%!important;box-sizing:border-box!important;background:var(--d-panel)!important;border:1px solid var(--d-line)!important;border-radius:22px!important;height:42px!important;line-height:20px!important;padding:0 43px 0 18px!important;color:var(--d-fg)!important;font:14px 'Segoe UI',sans-serif!important}
+.scdesk .headerSearch__input::placeholder{color:var(--d-grey)!important}
+.scdesk .headerSearch__submit{right:12px!important;top:50%!important;transform:translateY(-50%)}
+.scdesk .headerSearch__input:focus{border-color:var(--d-hot)!important}
+.scdesk #app .header__link,.scdesk .header__userNavButton{color:var(--d-grey)!important}
+.scdesk .header__userNavAvatar{height:30px!important;width:30px!important}
+.scdesk .header__soundInput{position:static!important}
+.scdesk .announcements{left:var(--d-side)!important;width:auto!important;right:0;pointer-events:none!important}
+.scdesk #content .l-main{min-width:0!important}
+.scdesk #content .l-container{min-width:0!important;max-width:100%!important}
+.scdesk #content .l-fluid-fixed{width:auto!important;min-width:0!important;max-width:100%!important}
+.scdesk.start #content .l-fluid-fixed,.scdesk #content .l-collection,.scdesk #content .l-search{margin:0!important}
+.scdesk.start #content .l-main{float:none!important;width:100%!important;padding:0!important;margin:0!important;border:none!important}
+.scdesk.start #content .l-sidebar{position:relative!important;top:auto!important;width:100%!important;float:none!important;margin:28px 0!important;padding:0!important}
+.scdesk.start #content .l-sidebar>div{position:static!important;width:auto!important}
+.scdesk #content .mixedSelectionModule__title{padding:0!important;margin:0 0 15px!important;display:flex;align-items:center;height:auto}
+.scdesk #content .mixedSelectionModule__titleText,.scdesk #content .collectionSection__subHeading{font:700 23px/1.26 'Segoe UI',sans-serif!important;letter-spacing:-.7px!important;color:var(--d-fg)!important}
+.scdesk #content .mixedSelectionModule{margin:0 0 27px!important;padding:0!important;min-width:0}
+.scdesk #content .mixedModularHome__item{margin:0!important;padding:0!important}
+.scdesk #content .mixedSelectionGallery,.scdesk #content .tileGallery__slider,.scdesk #content .tileGallery__sliderPeekContainer{width:100%!important;height:auto!important;min-height:0!important;box-sizing:border-box!important;padding:0!important;margin:0!important;overflow:hidden!important}
+.scdesk #content .mixedSelectionGallery .tileGallery__sliderPanel{position:relative!important;display:flex!important;gap:20px!important;transform:none!important;height:auto!important;padding:0 0 3px!important;margin:0!important;overflow-x:auto!important;overflow-y:hidden!important;scrollbar-width:none;scroll-snap-type:x proximity;width:100%!important;left:0!important}
+.scdesk #content .mixedSelectionGallery .tileGallery__sliderPanelSlide{width:var(--d-slot)!important;height:auto!important;display:block!important;float:none!important;flex:0 0 var(--d-slot)!important;scroll-snap-align:start;position:relative!important;box-sizing:border-box!important;left:auto!important;transform:none!important;margin:0!important;padding:0!important}
+.scdesk #content .mixedSelectionGallery .playableTile,.scdesk #content .badgeList__item .playableTile{height:auto!important;width:100%!important;padding:0!important;margin:0!important}
+.scdesk #content .mixedSelectionGallery .playableTile__artwork,.scdesk #content .badgeList .playableTile__artwork{width:100%!important;height:auto!important;aspect-ratio:1;padding:0!important;box-sizing:border-box!important;border-radius:12px!important;overflow:hidden!important}
+.scdesk #content .playableTile__artworkLink,.scdesk #content .playableTile__image,.scdesk #content .playableTile__image .image{width:100%!important;height:100%!important}
+.scdesk #content .playableTile__description{margin:10px 0 0!important}
+.scdesk #content .playableTile__mainHeading{color:var(--d-fg)!important;font:650 15px/1.35 'Segoe UI',sans-serif!important}
+.scdesk #content .playableTile__usernameHeading{color:var(--d-grey)!important;font:400 13px/1.5 'Segoe UI',sans-serif!important}
+.scdesk #content .mixedSelectionGallery .tileGallery__sliderButton,.scdesk #content .mixedSelectionGallery [class*="tileGallery__button"],.scdesk #content .mixedSelectionGallery .tileGallery__slider>.sc-button{display:none!important}
+.scdesk .dk-scroll{display:flex;align-items:center;gap:6px;margin-left:auto}
+.scdesk .dk-scroll button{display:flex;align-items:center;justify-content:center;height:29px;width:29px;border:1px solid var(--d-line);border-radius:50%;background:var(--d-panel);color:var(--d-fg);cursor:pointer}
+.scdesk .dk-scroll button:hover{color:var(--d-hot)}
+.scdesk .dk-scroll svg{width:16px;height:16px}
+.scdesk #app .playControls{pointer-events:none!important;bottom:0!important;background:none!important;border:none!important}
+.scdesk #app .playControls__elements,.scdesk #app .playControls__bg{opacity:0!important;pointer-events:none!important}
+.scdesk #app .playControls__inner,.scdesk #app .playControls__wrapper{background:none!important;box-shadow:none!important;border:none!important;pointer-events:none!important}
+.scdesk .playControls__queue{position:absolute!important;right:12px!important;bottom:var(--d-foot)!important}
+.scdesk .playControls__queue .queue{max-width:calc(100vw - 30px)}
+.scdesk #app .playControls__wrapper{width:100%!important;min-width:0!important;max-width:100%!important}
+.scdesk #content .badgeList__item{margin:0!important;width:auto!important;min-width:0;float:none!important;padding:0!important}
+.scdesk #content .badgeList .lazyLoadingList__list{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:22px 18px}
+.scdesk #content .badgeList .lazyLoadingList__list:before,.scdesk #content .badgeList .lazyLoadingList__list:after{display:none!important}
+.scdesk .g-tabs{display:flex;align-items:center;max-width:100%;overflow-x:auto;scrollbar-width:thin;white-space:nowrap;gap:18px;border-color:var(--d-line)!important}
+.scdesk .g-tabs-item{margin:0!important}
+.scdesk .g-tabs-link{font:600 16px/1.5 'Segoe UI',sans-serif!important;color:var(--d-grey)!important}
+.scdesk .g-tabs-link.active,.scdesk .g-tabs-link:hover{color:var(--d-hot)!important;border-color:var(--d-hot)!important}
+/* The five track network tabs share one header. Let its own height place
+   the results, even when translated tabs wrap or the title takes two lines. */
+.scdesk #content .l-fixed-top-one-column:has(.listenNetworkInfo){
+ padding:0!important;min-width:0;width:100%!important;container-type:inline-size;
+ &>.l-top,&>.l-main{
+  position:relative!important;inset:auto!important;margin:0!important;padding:0!important;
+  width:100%!important;min-width:0!important;max-width:none!important;height:auto!important;
+  box-sizing:border-box!important;transform:none!important;float:none!important;z-index:auto!important;
+  background:none!important;border:0!important
+ }
+ &>.l-top{min-height:0!important;display:flow-root!important}
+ & .listenNetworkInfo{
+  display:grid!important;grid-template-columns:92px minmax(0,1fr)!important;grid-template-rows:auto auto!important;
+  align-items:center;gap:12px 22px!important;padding:22px!important;margin:0 0 20px!important;
+  width:100%!important;height:auto!important;border-radius:18px;background:var(--d-panel);
+  box-sizing:border-box!important;transform:none!important
+ }
+ & :is(.listenNetworkInfo,.listenNetworkTabs)::before,& :is(.listenNetworkInfo,.listenNetworkTabs)::after{display:none!important}
+ & .listenNetworkInfo__imageLink{grid-area:1/1/3/2!important;width:100%!important;height:auto!important;aspect-ratio:1;margin:0!important;overflow:hidden;border-radius:12px}
+ & .listenNetworkInfo__imageLink :is(.image,.image__full){display:block;width:100%!important;height:100%!important;background-size:cover!important}
+ & .listenNetworkInfo__title{
+  grid-area:1/2!important;align-self:end;margin:0!important;min-width:0;white-space:normal!important;
+  font:700 clamp(22px,2.1vw,34px)/1.25 "Segoe UI Variable Display","Segoe UI",sans-serif!important;letter-spacing:-.035em;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow-wrap:anywhere;overflow:clip;overflow-clip-margin:.1em
+ }
+ & .listenNetworkInfo__title a{color:var(--d-fg)!important}
+ & .listenNetworkInfo__title a:hover{color:var(--d-hot)!important}
+ & .listenNetworkTabs{
+  grid-area:2/2!important;align-self:start;display:flex!important;flex-wrap:wrap;gap:7px!important;
+  padding:0!important;margin:0!important;width:100%!important;height:auto!important;overflow:visible!important;border:0!important
+ }
+ & .g-tabs-item{height:auto!important;float:none!important;padding:0!important}
+ & .g-tabs-link{
+  display:block!important;border:0!important;background:var(--d-base)!important;color:var(--d-grey)!important;
+  border-radius:18px!important;font:600 13px/18px "Segoe UI",sans-serif!important;padding:8px 14px!important;
+  margin:0!important;height:auto!important;box-sizing:border-box
+ }
+ & .g-tabs-link:hover{color:var(--d-fg)!important;background:var(--d-line)!important}
+ & .g-tabs-link.active{color:var(--d-base)!important;background:var(--d-hot)!important}
+ & .listenNetwork{margin:0!important;min-width:0}
+ & .relatedList__explanation{color:var(--d-grey)!important;padding:0 4px!important;margin:0 0 16px!important;overflow-wrap:anywhere}
+ & .relatedList__explanation a{color:var(--d-fg)!important}
+ & .relatedList .soundList__item{height:auto!important;margin:0 0 16px!important}
+ & .relatedList .sound{padding:18px!important;box-sizing:border-box;height:auto!important;border-radius:16px!important;background:var(--d-panel)!important}
+ & .relatedList .sound__body{padding:0!important;gap:20px;align-items:center}
+ & .relatedList .sound__artwork{margin:0!important;flex:none}
+ & .relatedList .sound__content{min-width:0!important;flex:1}
+ & .relatedList :is(.sound__header,.sound__waveform){padding-inline:0!important}
+ @container (max-width:740px){
+  & .listenNetworkInfo{grid-template-columns:62px minmax(0,1fr)!important;padding:16px!important;gap:14px!important}
+  & .listenNetworkInfo__imageLink{grid-area:1/1!important}
+  & .listenNetworkInfo__title{align-self:center}
+  & .listenNetworkTabs{grid-area:2/1/3/-1!important}
+  & .g-tabs-link{padding-inline:11px!important}
+  & .relatedList .sound__body{gap:14px}
+  & .relatedList :is(.sound__artwork,.sound__coverArt,.sound__coverArt .image,.sound__coverArt .image__full){width:112px!important;height:112px!important}
+ }
+ @container (max-width:530px){
+  & .relatedList .sound{padding:12px!important}
+  & .relatedList .sound__body{display:grid!important;grid-template-columns:72px minmax(0,1fr);gap:10px}
+  & .relatedList .sound__content{display:contents!important}
+  & .relatedList :is(.sound__artwork,.sound__coverArt,.sound__coverArt .image,.sound__coverArt .image__full){width:72px!important;height:72px!important}
+  & .relatedList .sound__header{min-width:0;margin:0!important}
+  & .relatedList :is(.sound__waveform,.sound__footer,.commentForm){grid-column:1/-1}
+ }
+}
+.scdesk .sound,.scdesk .sound__artwork,.scdesk .sound__artwork .image,.scdesk .sound__artwork .image__full,.scdesk .fullHero,.scdesk .listenInfo__artwork,.scdesk .trackItem,.scdesk .profileHeader{border-radius:10px}
+.scdesk .fullHero,.scdesk .profileHeader{overflow:hidden}
+.scdesk .l-main .sound{padding:14px!important;background:var(--d-panel)}
+.scdesk .l-main .soundTitle__title,.scdesk .l-main .soundTitle__username{color:var(--d-fg)!important}
+.scdesk.dlight .l-main,.scdesk.dlight #content,.scdesk.dlight .l-collection,.scdesk.dlight .l-main .sc-text-primary,.scdesk.dlight .l-main .sc-link-primary,.scdesk.dlight .l-main .sc-link-dark,.scdesk.dlight .l-main .sc-text-secondary,.scdesk.dlight #content h1{color:var(--d-fg)!important}
+.scdesk .l-collection .l-main{padding:0!important;margin:0!important}
+.scdesk .l-collection .badgeList{margin:0!important}
+.scdesk #content .l-collection .collectionSection__top{padding-left:0!important;padding-right:0!important}
+.scdesk #content .l-collection .l-fixed-top{position:relative!important;top:0!important;width:100%!important}
+@media(min-width:1650px){html.scdesk{--d-slot:calc(16.666667% - 16.6667px);--d-side:248px}}
+@media(max-width:1110px){html.scdesk,html.scdesk.compact{--d-side:192px;--d-gap:22px;--d-slot:calc(25% - 15px)}.scdesk .header__soundInput{display:none!important}}
+@media(max-width:960px){html.scdesk,html.scdesk.compact{--d-side:73px;--d-foot:80px}}
+@media(max-width:780px){html.scdesk,html.scdesk.compact{--d-slot:calc(33.333% - 13.3333px);--d-gap:17px}}
+@media(max-height:760px){html.scdesk{--d-head:64px}}
+@media(max-width:1250px){.scdesk #content .l-fluid-fixed>.l-main{width:auto!important;float:none!important;padding:0!important;margin:0!important;border:none!important}.scdesk #content .l-fluid-fixed>.l-sidebar{float:none!important;position:relative!important;top:auto!important;margin:22px 0!important;padding:0!important;width:auto!important}.scdesk #content .l-sidebar>div{position:static!important;width:auto!important}}
+@media(max-width:1110px){html.scdesk.compact{--d-slot:calc(20% - 16px)}}
+@media(max-width:780px){html.scdesk.compact{--d-slot:calc(25% - 15px)}}
+
+.scdesk #content .mixedSelectionGallery .tileGallery__sliderPanel{max-height:none!important}
+.scdesk #content .mixedSelectionGallery .tileGallery__sliderPeekContainer{transform:none!important;max-height:none!important}
+.scdesk .announcements__listContainer>*{pointer-events:auto}
+.scdesk #app .playControls__queue:not(.desk-open),.scdesk #app .playControls__queue:not(.desk-open) *{pointer-events:none!important}
+.scdesk #app .playControls__queue.desk-open{pointer-events:auto!important}
+.scdesk .mixedSelectionModule__titleText{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.scdesk .desk-modal #content{pointer-events:none}
+.scdesk.desk-modal{overflow:hidden!important}
+.scdesk.start #content .l-fluid-fixed>.l-sidebar-right{position:static!important;inset:auto!important;clear:both!important;float:none!important;margin:26px 0!important;height:auto!important;width:100%!important;padding:0!important}
+.scdesk.start #content .l-sidebar-right .streamSidebar{position:static!important;inset:auto!important;transform:none!important;display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:22px;max-width:100%;width:100%!important}
+.scdesk.start #content .l-sidebar-right .streamSidebar:before,.scdesk.start #content .l-sidebar-right .streamSidebar:after,.scdesk.start #content .l-sidebar-right .streamSidebar>div:empty{display:none!important}
+.scdesk.start #content .l-sidebar-right .streamSidebar>*{min-width:0}
+.scdesk .l-product-banners .l-container{min-width:0!important;max-width:100%!important;width:100%!important}
+.scdesk #app .playControls{left:0!important;right:0!important;margin:0!important;width:100%!important}
+.scdesk #app .playControls__inner{left:0!important;right:0!important;position:fixed!important;bottom:0!important;width:100%!important}
+.scdesk #app .playControls__queue{right:12px!important;max-height:calc(100vh - var(--d-head) - var(--d-foot) - 14px)!important}
+@media(min-width:1900px){html.scdesk{--d-slot:calc(14.285714% - 17.142857px)}html.scdesk.compact{--d-slot:calc(12.5% - 17.5px)}}
+@media(max-width:1250px){.scdesk #content .l-fluid-fixed>.l-sidebar-right{position:relative!important;top:auto!important;float:none!important;margin:24px 0!important;padding:0!important;clear:both!important;width:auto!important}.scdesk #content .l-sidebar-right>div{position:static!important;transform:none!important;max-width:100%}}
+.scdesk #content .l-collection .g-tabs,.scdesk #content .l-collection .g-tabs-item{background:var(--d-base)!important}
+html.scdesk,html.scdesk body,html.scdesk #app{overflow-anchor:none!important}
+/* New SoundCloud pages are rendered outside #app. Reserve the same work area as the desk. */
+html.scdesk:has(body.crossfade-iframe-active iframe.webiIframe){overflow:hidden!important}
+html.scdesk body.crossfade-iframe-active iframe.webiIframe{
+ position:fixed!important;inset:var(--d-head) 0 var(--d-foot) var(--d-side)!important;
+ width:calc(100% - var(--d-side))!important;height:calc(100% - var(--d-head) - var(--d-foot))!important;
+ margin:0!important;min-width:0!important;max-width:none!important;min-height:0!important;max-height:none!important;
+ border:0!important;box-sizing:border-box!important
+}
+.scdesk #content .l-listen-hero,.scdesk #content .l-listen-wrapper,.scdesk #content .l-about-main{min-width:0!important;max-width:100%!important}
+@media(max-width:1110px){
+ .scdesk #content .l-listen-wrapper{display:flex!important;flex-direction:column!important;gap:16px}
+ .scdesk #content .l-listen-wrapper>div{margin:0!important;width:100%!important;padding:0!important}
+ .scdesk #content .fullListenHero .fullListenHero__artwork{width:clamp(125px,24vw,280px)!important;height:auto!important;aspect-ratio:1}
+}
+@media(max-width:680px){
+ html.scdesk,html.scdesk.compact{--d-side:56px;--d-gap:12px;--d-slot:calc(50% - 10px);--d-head:56px;--d-foot:74px}
+ .scdesk .header__inner{gap:6px!important}
+ .scdesk #app .header__loginMenu .signupButton{display:none!important}
+ .scdesk #app .header__right .dk-toolbar{margin:0!important;width:30px!important}
+ .scdesk #app .header__userNavUsernameButton{padding:0 4px!important}
+ .scdesk .header__right .header__userNavUsernameButton:after{display:none!important}
+ .scdesk .header__middle .dk-drop{width:calc(100vw - var(--d-side) - 30px)}
+ .scdesk #app .header__middle .headerSearch__input{padding:0 32px 0 34px!important;font-size:13px!important;height:38px!important}
+ .scdesk #app .header__middle .dk-field{padding:0 4px}
+ .scdesk #app #content .dk-actions{min-width:0;gap:0}
+ .scdesk #app #content .dk-tool{width:30px}
+ .scdesk #app #content .dk-hit{padding-inline:3px}
+ .scdesk #app #content .dk-hit .dk-cover{width:46px;height:46px}
+}
+@media(max-height:520px){html.scdesk,html.scdesk.compact{--d-head:55px;--d-foot:70px}}
+html.scdesk[data-deck=page]{--d-foot:0px!important;--deck-visibility:none}
+html.scdesk[data-deck=strip]{--d-foot:100vh!important;overflow:hidden!important;--page-visibility:hidden}
+/* Keep the site's media and controls mounted behind the standalone transport. */
+html.scdesk[data-deck=strip] body:has(>#sound-desk)>:not(#sound-desk){
+ opacity:0!important;pointer-events:none!important
+}
+html.scdesk[data-deck=strip] #sound-desk{position:fixed;inset:0;z-index:2147483647}
+/* The WebView can resize a frame before its layout message arrives. */
+@media(max-height:112px){
+ html.scdesk #sound-desk{position:fixed;inset:0;z-index:2147483647;--d-foot:100vh;--page-visibility:hidden}
+}
+/* Keep the player interactive while a newly mounted view gets its desk layout.
+   The timeout leaves unsupported templates accessible if the service changes. */
+.scdesk #app #content:has(.l-listen-hero,.l-user-hero,.listenContent__visual,.l-hero-banner .systemPlaylistHero):not(:has(.ds-host>.ds-page)),
+.scdesk #app #content .l-search:not(:has(.dk-results)),
+.scdesk #app header.header .headerSearch:has(input):not(:has(.dk-field)),
+.scdesk #app header.header :is(.header__userNavActivitiesButton,.header__userNavMessagesButton,.header__moreButton,.header__right .uploadButton):not(.dk-toolbar),
+.scdesk body.crossfade-iframe-active iframe.webiIframe:not(.desk-painted){
+ opacity:0;animation:desk-show-original 0s 4s forwards
+}
+@keyframes desk-show-original{to{opacity:1}}

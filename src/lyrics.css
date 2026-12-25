@@ -1,0 +1,44 @@
+#wordsButton[aria-pressed=true]{color:var(--tint);background:var(--active)}
+.shell main.song-words{padding:0 var(--d-gap);overflow:hidden;isolation:isolate}
+.wordPage{position:relative;display:grid;grid-template-rows:auto minmax(0,1fr) auto;height:100%;margin:auto;max-width:1180px;background:radial-gradient(ellipse at 71% 28%,#ff69300c,transparent 65%)}
+.wordHeader{display:flex;align-items:center;gap:15px;min-width:0;padding:16px 0 18px;border-bottom:1px solid var(--edge)}
+.wordHeader img,.wordArt{width:58px;height:58px;border-radius:12px;object-fit:cover;flex-shrink:0}
+.wordArt{display:grid;place-items:center;background:var(--panel);color:var(--tint)}
+.wordTitle{flex:1;min-width:0}
+.wordTitle>*{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wordTitle strong{font-size:clamp(17px,1.7vw,23px);font-weight:700;letter-spacing:-.03em}
+.wordTitle span{color:var(--muted);font-size:14px;margin-top:3px}
+.wordFollow,.wordNotice button{border:1px solid var(--edge);background:var(--panel);border-radius:24px;padding:10px 16px;font:600 13px "Segoe UI";gap:9px}
+.wordFollow[aria-pressed=true]{color:var(--tint);background:var(--active);border-color:transparent}
+.wordFollow svg{width:17px;height:17px}
+.wordFollow:hover,.wordNotice button:hover{border-color:var(--tint);color:var(--tint)}
+#lyricScroll{position:relative;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#85858555 transparent;overscroll-behavior:contain;outline-offset:-3px;overflow-anchor:none}
+#lyricScroll.wordSync{mask-image:linear-gradient(to bottom,transparent,#000 10%,#000 89%,transparent)}
+.wordList{padding:28px 5% 60px;max-width:1000px;margin:auto}
+.wordSync .wordList{padding-block:calc(var(--word-height,50vh)*.42) calc(var(--word-height,50vh)*.58)}
+.wordLine{display:block;text-align:left;overflow-wrap:anywhere;white-space:normal;width:100%;color:var(--fg);font-size:clamp(19px,2.1vw,31px);line-height:1.4;letter-spacing:-.023em;font-weight:600;padding-block:4px;user-select:text}
+.wordLine.wordGap{height:1.1em}
+.wordSync .wordLine{font-size:clamp(21px,2.65vw,41px);font-weight:700;line-height:1.24;letter-spacing:-.032em;padding:10px 0;color:var(--muted);transition:color .18s;user-select:none}
+.wordSync .wordLine[aria-current=true]{color:var(--tint)}
+.wordSync button.wordLine:hover{color:var(--fg)}
+.wordSync .wordGap{height:auto;letter-spacing:5px;font-size:19px}
+.wordNotice{min-height:100%;display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center;padding:24px 12px;gap:10px}
+.wordNotice svg{width:48px;height:48px;color:var(--tint);margin-bottom:10px}
+.wordNotice strong{font-size:clamp(20px,2.1vw,27px);letter-spacing:-.04em}
+.wordNotice span{color:var(--muted);max-width:340px;font-weight:400;font-size:15px}
+.wordNotice button{margin-top:12px}
+.wordSource{display:flex;align-items:center;justify-content:center;min-height:39px;font-size:12px;color:var(--muted)}
+.wordSource:empty{display:none}
+@keyframes wordPulse{to{opacity:.42;transform:translateY(-3px)}}
+@media(prefers-reduced-motion:no-preference){.is-loading .wordNotice svg{animation:wordPulse .8s ease-in-out infinite alternate}}
+@media(max-width:1110px){.shell .tools .icon{width:28px}.shell .tools #volume{margin-right:1px}}
+@media(max-width:780px),(max-height:570px){.wordHeader{gap:9px;padding:9px 0}.wordHeader img,.wordArt{width:40px;height:40px;border-radius:8px}.wordTitle strong{font-size:15px}.wordTitle span{font-size:12px}.wordFollow{font-size:12px;padding:8px 11px}.wordSource{min-height:25px}.wordList{padding-inline:3%}.wordNotice{padding:9px}.wordNotice svg{width:28px;height:28px;margin:0}.wordNotice button{margin:0}}
+@media(max-width:680px){.shell .tools .icon{width:24px}.shell .tools #volume{min-width:30px}.wordFollow svg{display:none}}
+@media(max-height:400px){.wordNotice svg,.wordNotice span{display:none}.wordHeader img,.wordArt{height:32px;width:32px}.wordHeader{padding:5px 0}.wordSync .wordLine{font-size:18px;padding:6px 0}.wordSource{min-height:18px}}
+@media(prefers-reduced-motion:reduce){.wordSync .wordLine{transition:none}}
+.wordSync button.wordLine{display:grid;grid-template-columns:clamp(44px,5vw,66px) minmax(0,1fr);justify-content:start;align-items:baseline;gap:12px}
+.wordSync .wordLine time{font:600 clamp(12px,1vw,15px)/1.3 "Segoe UI",sans-serif;font-variant-numeric:tabular-nums;letter-spacing:0;text-align:center;padding:4px 0;color:var(--muted);border-radius:8px}
+.wordSync .wordLine span{min-width:0;overflow-wrap:anywhere}
+.wordSync .wordLine[aria-current] time,.wordSync button.wordLine:hover time{background:var(--active);color:var(--tint)}
+.wordSync .wordGap{padding-left:calc(clamp(44px,5vw,66px) + 12px)}
+@media(max-width:680px){.wordSync button.wordLine{gap:7px}.wordSource{text-align:center}}

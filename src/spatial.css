@@ -1,0 +1,94 @@
+/* Scene controls are part of the player shadow tree. */
+.shell .tools #sceneButton{position:relative}
+#sceneButton svg{width:21px;height:21px}
+#sceneButton[aria-expanded=true]{color:var(--fg);background:var(--edge)}
+#sceneButton.sceneActive{color:var(--tint);background:var(--active)}
+#sceneMenu{
+ position:fixed;inset:auto 18px calc(var(--d-foot) + 12px) auto;
+ width:min(398px,calc(100vw - 24px));max-width:none;max-height:calc(100vh - var(--d-foot) - 24px);
+ margin:0;padding:16px 19px 15px;overflow:auto;overscroll-behavior:contain;
+ background:var(--panel);color:var(--fg);border:1px solid var(--edge);border-radius:20px;
+ font:14px/1.35 "Segoe UI Variable Text","Segoe UI",sans-serif;
+ box-shadow:0 12px 50px #0006,0 1px 5px #0003;scrollbar-width:thin;
+ --scene-color:var(--muted);--size:.78;--air:.14
+}
+.shell.light #sceneMenu{box-shadow:0 12px 42px #21170d27,0 1px 6px #21170d19}
+#sceneMenu.sceneActive{--scene-color:var(--tint)}
+.sceneHead,.sceneAmount{display:flex;justify-content:space-between;align-items:center}
+.sceneHead h2{margin:0;font:700 19px/1.24 "Segoe UI Variable Text","Segoe UI",sans-serif;letter-spacing:-.55px}
+.sceneHead{justify-content:flex-start;gap:12px;flex-wrap:wrap}
+.sceneHead .icon{width:28px;height:28px;margin-left:auto;margin-right:-3px}
+.sceneHead svg{width:18px;height:18px}
+.sceneVisual{position:relative;color:var(--scene-color);margin:2px 0 11px;background:radial-gradient(ellipse at 50% 52%,color-mix(in srgb,var(--scene-color) 17%,transparent),transparent 69%)}
+.sceneVisual svg{width:100%;height:auto;max-height:120px}
+.sceneCore{fill:var(--panel);stroke-width:1.2}
+.sceneCans{stroke:var(--fg)}
+.sceneOrbits{transform-origin:50% 52%;transform:scaleX(var(--size));opacity:var(--air)}
+.sceneWaves{opacity:var(--air)}
+.sceneChoice{display:grid;grid-template-columns:.86fr 1.32fr 1fr;gap:4px;padding:4px;border-radius:13px;background:var(--base);border:1px solid var(--edge)}
+.sceneChoice button{height:36px;border-radius:9px;color:var(--muted);font-size:14px}
+.sceneChoice button[aria-pressed=true]{color:var(--fg);background:var(--edge)}
+.sceneChoice #sceneOn[aria-pressed=true]{color:#1b1009;background:#ff7842}
+.sceneChoice button:hover:not([aria-pressed=true]){color:var(--fg);background:#8881}
+.sceneAmount{margin-top:15px;font-weight:600;line-height:20px}
+.sceneAmount output{font-variant-numeric:tabular-nums;color:var(--scene-color)}
+#sceneDepth{display:block;width:100%;height:26px;margin:2px 0 0;--fill:var(--scene-color)}
+#sceneDepth::-webkit-slider-runnable-track{height:5px}
+#sceneDepth::-webkit-slider-thumb{height:13px;width:13px;margin-top:-4px;opacity:1;background:var(--fg);box-shadow:0 1px 4px #0005}
+.sceneFooter{display:flex;align-items:center;margin-top:8px;min-height:36px}
+.sceneFooter [hidden]{display:none!important}
+#sceneStatus{color:var(--muted);font-size:13px;line-height:18px;margin:0}
+#sceneCompare{width:100%;height:36px;padding:0 6px;gap:8px;font-size:13px;line-height:1.2;font-weight:600;touch-action:none;user-select:none;cursor:pointer;transform:none;border:1px solid var(--edge);background:var(--base);color:var(--fg);border-radius:11px}
+#sceneCompare svg{width:17px;height:17px;flex:none;color:var(--tint)}
+#sceneCompare:hover{background:var(--edge)}
+#sceneCompare[aria-pressed=true]{color:var(--tint);background:var(--active);border-color:var(--tint)}
+#sceneSetting.isOn{color:var(--tint)}
+.shell{--om-red:#ff6860;--om-yellow:#ffca43;--om-green:#4cd88c}
+.shell.light{--om-red:#c2352d;--om-yellow:#956500;--om-green:#087445}
+#sceneCredit:not([hidden]){display:inline-flex;align-items:center;gap:6px;white-space:nowrap;color:var(--muted);font:500 12px/20px "Segoe UI",sans-serif}
+#sceneCredit img{display:block;object-fit:contain;background:transparent;transform:translateY(1px)}
+#sceneButton.isOmni{color:var(--om-green);background:color-mix(in srgb,var(--om-green) 14%,var(--panel))}
+#sceneOmni{isolation:isolate;position:relative;overflow:clip;font-weight:650;color:var(--fg)}
+#sceneOmni span{position:relative;pointer-events:none}
+#sceneOmni::before{
+ content:"";position:absolute;pointer-events:none;left:50%;top:50%;width:180%;aspect-ratio:1;
+ transform:translate(-50%,-50%);opacity:.11;filter:blur(8px);
+ background:conic-gradient(from 25deg,#ff695e,#4cde8b 33.33%,#ffce42 66.67%,#ff695e);
+ background:conic-gradient(from 25deg in oklab,#ff695e,#4cde8b 33.33%,#ffce42 66.67%,#ff695e)
+}
+#sceneOmni:is(:hover,:focus-visible)::before{opacity:.23}
+#sceneOmni[aria-pressed=true]{color:#111411}
+#sceneOmni[aria-pressed=true]::before{opacity:1}
+@keyframes omni-turn{to{transform:translate(-50%,-50%) rotate(1turn)}}
+@media(prefers-reduced-motion:no-preference){
+ #sceneOmni{transition:color .18s ease-out}
+ #sceneOmni::before{transition:opacity .18s ease-out;animation:omni-turn 5.6s linear infinite paused}
+ #sceneMenu:popover-open:not(.scene-paused) #sceneOmni[aria-pressed=true]::before{animation-play-state:running}
+}
+#sceneSetting.isOn.isOmni{color:var(--om-green)}
+#sceneMenu.isOmni{--scene-color:var(--om-green);--tint:var(--om-green);--active:color-mix(in srgb,var(--om-green) 12%,var(--panel))}
+#sceneMenu.isOmni .sceneVisual{background:radial-gradient(ellipse at 32% 50%,#ff4a421a,transparent 46%),radial-gradient(ellipse at 50% 50%,#25c77221,transparent 39%),radial-gradient(ellipse at 68% 50%,#ffca431a,transparent 46%)}
+.isOmni .sceneOrbits ellipse{opacity:.86;stroke-width:1.35}
+.isOmni :is(.sceneOrbits,.sceneWaves,.sceneCore){stroke:url(#omniGlow)}
+.isOmni .sceneOrbits circle{fill:url(#omniGlow)}
+.isOmni #sceneDepth::-webkit-slider-runnable-track{background:linear-gradient(90deg in oklab,var(--om-red),var(--om-green) 50%,var(--om-yellow)) left center/var(--amount) 100% no-repeat,#8885}
+@media(max-width:415px){
+ #sceneMenu{padding-inline:12px}
+ .sceneHead{gap:6px}.sceneHead h2{font-size:17px}
+ .sceneChoice button{font-size:12px}
+}
+@media(max-width:1110px){.shell .tools #sceneButton{width:28px}}
+@media(max-width:850px){.shell .tools{gap:0}.shell .tools .icon{width:26px}.shell .tools #sceneButton{width:26px}}
+@media(max-width:680px){
+ #sceneMenu{right:12px}
+ .shell .tools #sceneButton,.shell .tools .icon{width:24px}
+ .shell footer{grid-template-columns:minmax(75px,1fr) minmax(155px,1.25fr) minmax(129px,1fr)}
+}
+@media(max-height:500px){
+ #sceneMenu{padding:10px 16px}
+ .sceneVisual svg{max-height:76px}.sceneAmount{margin-top:9px}
+}
+@media(max-height:390px){.sceneVisual{display:none}.sceneHead{margin-bottom:5px}.sceneFooter{margin-top:1px;min-height:26px}#sceneCompare{height:26px;font-size:12px;border-radius:8px}}
+@media(prefers-reduced-motion:no-preference){
+ .sceneVisual,.sceneWaves,.sceneOrbits{transition:color .18s,opacity .14s,transform .12s}
+}

@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="UTF-8">
+<title>Проверка Spatial Audio</title>
+<style>
+ body{font:16px/1.5 system-ui;color:#eee;background:#121214;width:min(950px,94%);margin:7vh auto}
+ h1{font-size:26px;margin:0}p{color:#c1c1c8}table{width:100%;border-spacing:0;text-align:right;font-variant-numeric:tabular-nums}
+ td,th{padding:10px 6px;border-bottom:1px solid #36363d}th{font-size:14px}
+ .pass{color:#73d898}.fail{color:#ff9053}
+</style>
+<h1>Проверка Spatial Audio</h1>
+<p>Откройте этот файл рядом с spatial-dsp.js и omnitone.min.js в Microsoft Edge. Проверка выполняется без сети и без вывода звука. В таблице показан уровень бокового сигнала относительно центра для баса 60 Гц и монофонического шума. Чем ближе число к нулю, тем сильнее выражен боковой сигнал.</p>
+<table><thead><tr><th>Режим</th><th>Гц</th><th>Задержка, мс</th><th>Бас, дБ</th><th>Шум, дБ</th><th>Пик</th><th>Ошибка стерео</th><th>Итог</th></tr></thead><tbody></tbody></table>
+<p id="report" role="status">Идёт проверка…</p>
+<script src="omnitone.min.js"></script>
+<script src="spatial-dsp.js"></script>
+<script>
+async function verify(rate,mode){
+ const ir=await createHeadphoneScene.prepare(rate,mode);
+ const samples=t=>Math.round(t*rate);
+ const n=samples(1.7),ctx=new OfflineAudioContext(2,n,rate);
+ const src=ctx.createBufferSource(),direct=ctx.createGain();
+ const buffer=ctx.createBuffer(2,n,rate);
+ const input=[0,1].map(i=>buffer.getChannelData(i));
+ // Single-ear impulses, centre impulse, then two independent tones.
+ input[0][0]=input[1][samples(.11)]=.5;
+ input[0][samples(.22)]=input[1][samples(.22)]=.5;
+ for(let i=samples(.36);i<samples(.69);i++){
+   input[0][i]=Math.sin(i*2*Math.PI*180/rate)*.92;
+   input[1][i]=Math.cos(i*2*Math.PI*1954/rate)*.95
+ }
+ for(let i=samples(.76);i<samples(1.08);i++)
+   input[0][i]=input[1][i]=.27*Math.sin(i*2*Math.PI*60/rate);
+ // Same band-limited noise in both ears, to catch regressions where
+ // centred material passes through with no meaningful change in space.
+ let seed=437,bass=0,top=0;
+ const lp=hz=>1-Math.exp(-2*Math.PI*hz/rate);
+ const a=lp(7300),b=lp(300);
+ for(let i=samples(1.16);i<n;i++){
+   seed=(Math.imul(seed,1664525)+1013904223)>>>0;
+   top+=a*(seed/2147483648-1-top);bass+=b*(top-bass);
+   input[0][i]=input[1][i]=.18*(top-bass)
+ }
+ src.buffer=buffer;
+ src.connect(direct).connect(ctx.destination);
+ const wet=createHeadphoneScene.mix(ctx,src,ctx.destination,ir);
+ direct.gain.value=0;wet.level.value=1;
+ // Overlapping sweeps, a reference interval, then full spatial processing.
+ for(const [at,value] of [[.45,.2],[.47,.85],[.5,0],[.7,1]]){
+   createHeadphoneScene.ramp(wet.level,value,at);
+   createHeadphoneScene.ramp(direct.gain,1-value,at)
+ }
+ src.start(0);
+ const rendered=await ctx.startRendering();
+ const output=[0,1].map(i=>rendered.getChannelData(i));
+ let bypass=0,peak=0,matrix=0,centre=0,delay=samples(.00011);
+ for(let ear=0;ear<2;ear++){
+   for(let i=0;i<n;i++){
+     const v=output[ear][i];
+     peak=Math.max(peak,Math.abs(v));
+     if(i>samples(.61)&&i<samples(.69))bypass=Math.max(bypass,Math.abs(v-input[ear][i]))
+   }
+   for(let side=0;side<2;side++){
+     const target=ir.getChannelData(2*side+ear);
+     for(let i=0;i<ir.length;i++){
+       matrix=Math.max(matrix,Math.abs(.5*target[i]-output[ear][i+side*samples(.11)]))
+     }
+   }
+ }
+ for(let i=samples(.22);i<samples(.2225);i++)
+   centre=Math.max(centre,Math.abs(output[0][i]-output[1][i]));
+ for(let i=delay;i<samples(.0011);i++)
+   if(Math.abs(output[1][i])>Math.abs(output[1][delay]))delay=i;
+ function field(start,end){
+   let mid=0,side=0,power=0;
+   for(let i=samples(start);i<samples(end);i++){
+     const l=output[0][i],r=output[1][i];
+     mid+=((l+r)*.5)**2;side+=((l-r)*.5)**2;power+=input[0][i]**2
+   }
+   return {width:10*Math.log10(side/mid),gain:10*Math.log10((mid+side)/power)}
+ }
+ const low=field(.9,1.07),wide=field(1.28,1.69);
+ const ms=delay*1000/rate;
+ // At full depth Omnitone should give at least 8 dB more side-to-mid
+ // energy than the old -10.8 dB reference without boosting overall gain.
+ const fieldOK=mode==='omnitone'?
+    wide.width> -2.8&&wide.width<0&&low.width< -24&&ms>.3&&ms<.5&&Math.abs(low.gain)<.75&&Math.abs(wide.gain)<.75:
+    wide.width> -6&&wide.width<0;
+ const ok=ms>.18&&ms<.95&&Math.abs(output[1][delay])>.001&&
+          peak<1&&peak>.9&&centre<1e-5&&matrix<1e-5&&bypass<1e-7&&
+          low.width< -16&&fieldOK&&Math.abs(low.gain)<1.5&&Math.abs(wide.gain)<1.5;
+ return {rate,mode,ms,peak,bypass,centre,matrix,low,wide,ok}
+}
+(async()=>{
+ const results=[];
+ for(const mode of ['space','omnitone'])for(const rate of [44100,48000,88200,96000,192000]){
+   const tr=document.querySelector('tbody').insertRow();
+   tr.insertCell().textContent=mode==='omnitone'?'Omnitone':'Пространство';
+   try{
+     const r=await verify(rate,mode);
+     results.push(r);
+     for(const value of [rate,r.ms.toFixed(3),r.low.width.toFixed(1),r.wide.width.toFixed(1),r.peak.toFixed(4),r.bypass,r.ok?'Пройдено':'Ошибка']){
+       tr.insertCell().textContent=value
+     }
+     tr.lastChild.className=r.ok?'pass':'fail'
+   }catch(error){
+     results.push({rate,ok:false,error:String(error)});
+     tr.insertCell().textContent=rate;
+     const detail=tr.insertCell();detail.colSpan=6;detail.className='fail';detail.textContent=String(error)
+   }
+ }
+ const passed=results.filter(r=>r.ok).length;
+ document.querySelector('#report').textContent='Успешно пройдено '+passed+' из '+results.length+' проверок.';
+ window.testResults=results
+})();
+</script>
+</html>

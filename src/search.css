@@ -1,0 +1,192 @@
+/* Search field and desk toolbar */
+.scdesk .header__inner,.scdesk .header__middle,.scdesk .header__search,.scdesk .headerSearch,.scdesk #app header.header{overflow:visible!important}
+.scdesk .header__middle{max-width:640px!important}
+.scdesk .headerSearch{position:relative!important;width:100%!important}
+.scdesk #app .headerSearch__input{padding:0 75px 0 46px!important;height:44px!important;border-radius:14px!important;font:400 14px/20px "Segoe UI",sans-serif!important;transition:border-color .15s,box-shadow .15s!important}
+.scdesk #app .headerSearch__input:focus{box-shadow:0 0 0 3px #ff672e19!important;border-color:var(--d-hot)!important;outline:none!important}
+.scdesk .headerSearch__submit,.scdesk .headerSearch__input::-webkit-search-cancel-button,.scdesk .dropdownMenu:has(#searchMenuList),.scdesk #searchMenuList,.scdesk .dk-drop[hidden]{display:none!important}
+.scdesk :is(.dk-field,.dk-drop,.dk-hit,.dk-results,.dk-message,.dk-sym,.dk-toolbar){font:14px/1.35 "Segoe UI Variable Text","Segoe UI",sans-serif;color:var(--d-fg);text-align:left;letter-spacing:normal;box-sizing:border-box}
+.scdesk :is(.dk-field,.dk-drop,.dk-hit,.dk-results,.dk-sym) *{box-sizing:border-box}
+.scdesk :is(.dk-field,.dk-drop,.dk-hit,.dk-results) button{font:inherit;line-height:1.3;border:0;color:inherit;background:transparent;cursor:pointer;margin:0;padding:0;white-space:nowrap;outline-offset:2px}
+.scdesk :is(.dk-field,.dk-drop,.dk-hit,.dk-results,.dk-sym) svg{width:19px;height:19px;display:block;flex-shrink:0}
+.scdesk .dk-field{position:absolute;inset:0;pointer-events:none;display:flex;align-items:center;padding:0 13px;color:var(--d-grey)}
+.scdesk .dk-field button{display:grid;place-items:center;pointer-events:auto;width:28px;height:28px}
+.scdesk .dk-field button:hover,.scdesk .headerSearch:focus-within .dk-mag{color:var(--d-hot)}
+.scdesk .dk-field .dk-x,.scdesk .dk-field.has-query kbd{display:none}
+.scdesk .dk-field.has-query .dk-x{display:grid;border-radius:50%;margin-left:auto;background:#85858522}
+.scdesk .dk-field .dk-x svg{width:15px}
+.scdesk .dk-field kbd{margin-left:auto;border:1px solid var(--d-line);padding:2px 6px;border-radius:6px;color:var(--d-grey);font:500 11px/16px 'Segoe UI'}
+.scdesk .dk-drop{position:absolute;left:0;right:0;top:calc(100% + 9px);background:var(--d-panel);border:1px solid var(--d-line);box-shadow:0 18px 52px #0005;padding:8px;border-radius:17px;max-height:min(430px,65vh);overflow:auto;scrollbar-width:thin;z-index:5}
+.scdesk .dk-dtop,.scdesk .dk-option,.scdesk .dk-hint{display:flex;align-items:center;padding:0 12px;gap:14px;height:42px}
+.scdesk .dk-dtop{font-weight:600;color:var(--d-grey);font-size:12px;height:34px}
+.scdesk .dk-dtop button{margin-left:auto;color:var(--d-hot)}
+.scdesk .dk-option{border-radius:11px;cursor:pointer}
+.scdesk .dk-option span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}
+.scdesk .dk-option svg{color:var(--d-grey);width:16px}
+.scdesk .dk-option[aria-selected=true],.scdesk .dk-option:hover{background:#8882}
+.scdesk .dk-option:hover svg,.scdesk .dk-option[aria-selected=true] svg{color:var(--d-hot)}
+.scdesk #app .dk-toolbar{position:relative;display:grid!important;place-items:center;width:37px!important;height:37px!important;min-width:0!important;padding:0!important;margin:0 2px!important;border:0!important;background:transparent!important;color:var(--d-grey)!important;border-radius:12px!important;font-size:0!important;text-indent:0!important}
+.scdesk #app .dk-toolbar:hover{background:var(--d-line)!important;color:var(--d-fg)!important}
+.scdesk .dk-toolbar:before,.scdesk .dk-toolbar:after,.scdesk .dk-toolbar>svg,.scdesk .dk-toolbar>[class$=Icon],.scdesk .dk-toolbar .uploadButton__title{display:none!important}
+.scdesk .dk-sym{display:flex;align-items:center;gap:8px;font-weight:600;font-size:13px;pointer-events:none;color:inherit}
+.scdesk #app .uploadButton.dk-toolbar{width:auto!important;background:var(--d-panel)!important;border:1px solid var(--d-line)!important;padding:0 14px!important;color:var(--d-fg)!important;border-radius:12px!important}
+.scdesk #app .uploadButton.dk-toolbar:hover{color:var(--d-hot)!important}
+.scdesk .dk-toolbar.header__moreButton svg{stroke-width:3.6}
+.scdesk .dk-toolbar>:not(.dk-sym) svg{visibility:hidden!important}
+.scdesk .dk-toolbar:is(.header__userNavMessagesButton,.header__userNavActivitiesButton,.header__moreButton)>.dk-sym{position:absolute!important;inset:0;justify-content:center;align-items:center}
+.scdesk #app .header__soundInput .dk-toolbar{background:var(--d-panel)!important;border:1px solid var(--d-line)!important}
+.scdesk #app .headerSearch:focus-within .headerSearch__input{border-color:var(--d-hot)!important}
+.scdesk .header__right{gap:7px!important}
+.scdesk .header__userNavUsernameButton{border-radius:19px!important;background:var(--d-panel)!important;height:38px!important;padding:0 9px!important;display:flex!important;align-items:center!important}
+.scdesk .header__right :is(.header__signup,.header__login){font:600 13px/1 'Segoe UI'!important;height:36px!important;border-radius:12px!important;padding:0 15px!important;border:1px solid var(--d-line)!important;color:var(--d-fg)!important;background:var(--d-panel)!important}
+.scdesk .header__right .header__signup{background:#ff6a30!important;color:#150e09!important;border-color:transparent!important}
+.scdesk :is(.dropdownMenu,.userNavMenu,.moreMenu,.queue,.modal__modal){background:var(--d-panel)!important;color:var(--d-fg)!important;border:1px solid var(--d-line)!important;border-radius:16px!important;box-shadow:0 12px 45px #0004!important;font-family:'Segoe UI',sans-serif!important}
+.scdesk .dropdownMenu:not(:has(#searchMenuList)){padding:6px!important}
+.scdesk .dropdownMenu :is(a,button){border-radius:9px!important;font-family:'Segoe UI',sans-serif!important}
+.scdesk .dropdownMenu :is(a,button):hover{background-color:#8882!important}
+.scdesk .dropdownMenu:has(.imageEditDropdown){
+ position:fixed!important;left:var(--pos-x)!important;top:var(--pos-y)!important;box-sizing:border-box!important;
+ width:max-content!important;min-width:190px;max-width:min(310px,90vw);border-radius:14px!important;
+ & :is(.imageEditDropdown,li,.imageChooser,.headerImageEditChooser){
+  background:none!important;border:0!important;box-shadow:none!important;margin:0!important;padding:0!important;width:100%!important
+ }
+ & .imageEditDropdown button{
+  display:flex!important;align-items:center;justify-content:flex-start!important;gap:10px;
+  margin:0!important;padding:10px 12px!important;height:auto!important;min-height:40px!important;
+  width:100%!important;box-sizing:border-box;border:none!important;background:transparent!important;
+  text-align:left!important;font:500 14px/20px "Segoe UI",sans-serif!important;color:var(--d-fg)!important;
+  &::before,&::after{display:none!important}
+  & svg{width:18px;height:18px;pointer-events:none;flex:none}
+  & .sc-button-label{font:inherit!important;margin:0!important;padding:0!important}
+  &:is(:hover,:focus-visible){background:var(--d-line)!important}
+  &.imageDeleteButton{color:#ff8585!important}
+ }
+}
+.scdesk.dlight .imageEditDropdown button.imageDeleteButton{color:#b42732!important}
+.scdesk .dropdownMenu :is(.moreActions__button,.moreActions__link,.userNavMenu__item,.moreMenu__link){color:var(--d-fg)!important;padding-block:9px!important}
+.scdesk .header__userNavUsernameButton{anchor-name:--desk-account}
+.scdesk .header__moreButton{anchor-name:--desk-more}
+.scdesk .dropdownMenu:has(.profileMenu,.headerMenu.moreMenu){
+ box-sizing:border-box!important;width:min(254px,100vw - 24px)!important;
+ max-height:calc(100vh - var(--d-head) - var(--d-foot) - 12px)!important;overflow:auto;scrollbar-width:thin;
+ padding:8px!important;position-anchor:--desk-account;
+ @supports (left:anchor(left)){left:clamp(12px,anchor(center,50%) - 127px,100vw - 266px)!important;top:calc(anchor(bottom, var(--d-head)) + 6px)!important}
+ & .headerMenu,& .headerMenu__list{margin:0!important;padding:0!important;background:none!important;border:none!important;width:100%!important;box-shadow:none!important}
+ &:has(.moreMenu){position-anchor:--desk-more}
+ & .moreMenu .headerMenu__list+.headerMenu__list{margin-top:5px!important;padding-top:5px!important;border-top:1px solid var(--d-line)!important}
+ & .moreMenu .moreMenu__link{height:34px!important;padding-block:0!important;box-sizing:border-box}
+ & .headerMenu__link{display:flex;align-items:center;gap:12px;padding:0 12px!important;height:40px!important;font:550 14px/1.3 "Segoe UI",sans-serif!important;color:var(--d-fg)!important}
+ & .headerMenu__link[data-desk-icon]>div:first-of-type{display:none!important}
+ & .desk-link-icon{display:flex;color:var(--d-grey);pointer-events:none}
+ & .desk-link-icon svg{width:18px;height:18px}
+ & li:has([data-desk-icon=star]){margin-top:5px;padding-top:5px;border-top:1px solid var(--d-line)}
+ & [data-desk-icon=star] .desk-link-icon,& .headerMenu__link:is(:hover,:focus-visible) .desk-link-icon{color:var(--d-hot)}
+ & .headerMenu__link:is(:hover,:focus-visible){background-color:#8882!important}
+}
+/* SoundCloud recycles absolutely positioned rows. Keep its 56/80px metrics
+   and native drag targets, including the invisible rows outside the viewport. */
+.scdesk #app .playControls__queue{
+ width:min(480px,100vw - 24px)!important;bottom:calc(var(--d-foot) + 10px)!important;
+ & .queue{overflow:hidden;box-sizing:border-box;border-radius:18px!important}
+ & .queue__panel{height:60px!important;padding:0 14px 0 21px!important;gap:8px;border-bottom:1px solid var(--d-line)}
+ & .queue__title{padding:0!important;color:var(--d-fg)!important;font:700 19px/1.2 "Segoe UI"!important}
+ & .queue__hide,& .queue__clear{margin:0!important;border:none!important;background:#8882!important;color:var(--d-fg)!important;font:600 13px/1.2 "Segoe UI"!important;border-radius:10px!important;height:32px!important}
+ & .queue__hide{width:32px!important;min-width:32px!important}
+ & .queue__hide svg{width:19px;height:19px}
+ & .queue__panel button:hover{color:var(--d-hot)!important}
+ & .queue__itemsHeight{background:none!important;padding-inline:9px!important}
+ & .queue__itemWrapper{background-color:var(--d-panel)!important}
+ & .queueItemView{border-radius:11px!important;padding-inline:8px 14px!important}
+ & .queueItemView:is(:hover,:focus-within){background:#8882!important}
+ & .queueItemView.m-active{background:color-mix(in srgb,var(--d-hot) 13%,var(--d-panel))!important}
+ & .queueItemView__dragHandle{margin-right:6px!important;color:var(--d-grey)!important}
+ & .queueItemView__artwork{flex:none}
+ & .queueItemView__artworkImage,& .queueItemView__artwork .image__full{width:40px!important;height:40px!important;border-radius:8px!important;opacity:1!important;overflow:hidden}
+ & .queueItemView__artworkImage{margin-right:12px!important}
+ & .queueItemView__playButton{inset:8px auto auto 8px!important}
+ & .queueItemView__details{min-width:0;display:flex;flex-direction:column-reverse;justify-content:center;opacity:1!important}
+ & .queueItemView__title a{font:600 14px/20px "Segoe UI"!important;color:var(--d-fg)!important}
+ & .queueItemView.m-active .queueItemView__title a,& .queueItemView a:hover{color:var(--d-hot)!important}
+ & .queueItemView__meta a,& .queueItemView__duration{font:400 13px/19px "Segoe UI"!important;color:var(--d-grey)!important;opacity:1!important}
+ & .queueItemView__duration{font-variant-numeric:tabular-nums!important;line-height:36px!important}
+ & .queueItemView__actions button:not(.sc-button-selected){color:var(--d-fg)!important}
+ & .queueFallback__stationMode{box-sizing:border-box;padding:0 14px!important;gap:12px;border-top:1px solid var(--d-line);margin-top:3px;height:77px!important}
+ & .queueFallback__text{width:auto;min-width:0}
+ & .queueFallback__heading{font:600 15px/21px "Segoe UI"!important;color:var(--d-fg)!important}
+ & .queueFallback__subheading{font:400 13px/18px "Segoe UI"!important;color:var(--d-grey)!important;white-space:normal!important}
+ & .queueFallback__toggle{flex:none;height:24px}
+ & .sc-toggle{background:var(--d-grey)!important;border:0!important;border-radius:14px!important}
+ & .sc-toggle.sc-toggle-on{background:var(--d-hot)!important}
+ & .sc-toggle-handle{background:white!important;box-shadow:0 1px 3px #0003}
+ & .sc-toggle:focus-within{outline:2px solid var(--d-fg);outline-offset:3px}
+}
+/* Keep original actions connected to the active media session. */
+.scdesk #app #content .l-search{width:100%!important;min-width:0!important;padding:0!important;margin:0!important;position:relative!important;top:auto!important}
+.scdesk #content .l-search :is(.l-fixed-top,.l-fixed-left,.searchResultGroupHeading,.searchOptions,.searchTitle,.searchEmpty,.search__empty,.search__noResults,.searchList>.loading){display:none!important}
+.scdesk #app #content .l-search .l-main,.scdesk #app #content .l-search :is(.search,.search__listWrapper,.searchList,.lazyLoadingList__list){position:relative!important;float:none!important;inset:auto!important;margin:0!important;padding:0!important;min-height:0!important;min-width:0!important;width:100%!important;border:0!important}
+.scdesk #content .l-search .searchList__item{position:relative!important;padding:0!important;margin:0!important;list-style:none!important;min-height:76px!important;overflow:hidden!important}
+.scdesk .l-search .searchItem{position:absolute!important;inset:0!important;overflow:hidden!important;opacity:0!important;pointer-events:none!important;visibility:hidden!important}
+.scdesk .l-search .searchItem .sound__soundActions .sc-button-more{position:absolute!important;right:18px!important;top:20px!important}
+.scdesk .l-search .search__listWrapper>:not(.searchList),.scdesk .l-search .searchList>.lazyLoadingList__list>:not(.searchList__item){display:none!important}
+.scdesk .dk-results{margin:13px 0 12px}
+.scdesk .dk-kicker{display:flex;align-items:center;gap:9px;font-weight:650;font-size:13px;color:var(--d-hot)}
+.scdesk .dk-query{margin:6px 0 18px;font-size:clamp(28px,3vw,48px);font-weight:750;line-height:1.16;letter-spacing:-.04em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.scdesk .dk-tabs,.scdesk .dk-filters{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.scdesk .dk-tabs{padding-bottom:18px;border-bottom:1px solid var(--d-line)}
+.scdesk .dk-tabs button,.scdesk .dk-follow{padding:9px 18px!important;font-size:14px!important;font-weight:600!important;border-radius:20px!important;color:var(--d-grey)!important;background:var(--d-panel)!important}
+.scdesk .dk-tabs button:hover,.scdesk .dk-follow:hover{color:var(--d-fg)!important;background:var(--d-line)!important}
+.scdesk .dk-tabs button[aria-pressed=true]{color:#1c0c06!important;background:#ff6a30!important}
+.scdesk .dk-filters{padding:12px 0 0;color:var(--d-grey)}
+.scdesk .dk-filters label{position:relative;padding:6px 25px 6px 11px;font-size:13px;border-radius:9px;border:1px solid var(--d-line);max-width:220px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.scdesk .dk-filters label:after{content:'';position:absolute;right:11px;top:11px;width:5px;height:5px;border-right:1.5px solid;border-bottom:1.5px solid;transform:rotate(45deg);pointer-events:none}
+.scdesk .dk-filters label:hover{color:var(--d-fg);background:var(--d-panel)}
+.scdesk .dk-filters select{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;background:var(--d-panel);color:var(--d-fg);font:14px 'Segoe UI'}
+.scdesk .dk-filters button{color:var(--d-hot)}
+.scdesk .dk-hit{display:flex;align-items:center;gap:16px;padding:10px 12px 10px 10px;border-radius:14px;min-width:0;min-height:76px}
+.scdesk .dk-hit:hover,.scdesk .dk-hit:focus-within,.scdesk .dk-hit.dk-playing{background:var(--d-panel)}
+.scdesk .dk-hit .dk-cover{width:56px;height:56px;display:grid;place-items:center;flex-shrink:0;border-radius:10px;overflow:hidden;background:var(--d-line);position:relative}
+.scdesk .dk-cover img{width:100%;height:100%;object-fit:cover}
+.scdesk .dk-cover span{position:absolute;inset:0;display:grid;place-items:center;background:#0005;color:white;opacity:0}
+.scdesk .dk-cover span svg{width:24px;height:24px}
+.scdesk .dk-hit:hover .dk-cover span,.scdesk .dk-hit:focus-within .dk-cover span,.scdesk .dk-playing .dk-cover span{opacity:1}
+.scdesk .dk-copy{flex:1;min-width:0}
+.scdesk .dk-copy button{display:inline-block;font-size:16px;font-weight:650;letter-spacing:-.25px;overflow:hidden;max-width:calc(100% - 25px);text-overflow:ellipsis;vertical-align:middle}
+.scdesk .dk-copy button:last-child{display:block;color:var(--d-grey);font-weight:400;font-size:13px;margin-top:4px;letter-spacing:0}
+.scdesk .dk-copy button:hover,.scdesk .dk-playing .dk-copy button:first-child{color:var(--d-hot)}
+.scdesk .dk-copy b{display:inline-grid;place-items:center;vertical-align:middle;margin-left:6px;border-radius:50%;color:#19100d;background:#ff6a30;width:16px;height:16px}
+.scdesk .dk-copy b svg{width:13px;height:13px;stroke-width:3}
+.scdesk .dk-count,.scdesk .dk-type{display:flex;align-items:center;gap:5px;flex:0 0 96px;font-size:13px;color:var(--d-grey)}
+.scdesk .dk-count svg{width:14px;height:14px}
+.scdesk .dk-actions{display:flex;gap:3px;align-items:center;justify-content:flex-end;min-width:153px}
+.scdesk .dk-actions .dk-tool{display:grid;width:36px;height:36px;place-items:center;border-radius:50%;color:var(--d-grey)}
+.scdesk .dk-actions .dk-tool:hover{background:var(--d-line);color:var(--d-fg)}
+.scdesk .dk-actions .dk-tool[data-do=more] svg{stroke-width:3.6}
+.scdesk .dk-actions .dk-on{color:var(--d-hot)!important}
+.scdesk .dk-actions .dk-on svg{fill:currentColor}
+.scdesk .dk-person{background:linear-gradient(110deg,#ff672e1a,transparent 58%),var(--d-panel);margin:7px 0 12px;padding:16px}
+.scdesk .dk-person .dk-cover{border-radius:50%;width:72px;height:72px}
+.scdesk .dk-person .dk-copy button:first-child{font-size:19px}
+.scdesk .dk-actions .dk-follow{font-size:13px!important;border:1px solid var(--d-line)!important;color:var(--d-fg)!important}
+.scdesk .dk-message{padding:50px 0;text-align:center;color:var(--d-grey)}
+.scdesk #content .l-search .searchList__item:not(:has(.searchItem)){min-height:0!important}
+.scdesk #app>.l-container>.l-product-banners,.scdesk .l-footer,.scdesk .mobileApps,.scdesk .downloadApp,.scdesk .streamSidebar__mobileApps,.scdesk .streamSidebar__footer{display:none!important}
+.scdesk .header__loginMenu :is(.loginButton,.signupButton){border-radius:12px!important;font:600 13px/1 'Segoe UI'!important;height:36px!important;border:1px solid var(--d-line)!important;background:var(--d-panel)!important;color:var(--d-fg)!important}
+.scdesk .header__loginMenu .signupButton{background:#ff6a30!important;color:#150e09!important;border-color:transparent!important}
+.scdesk .dropdownMenu .moreActions{background:var(--d-panel)!important;border-radius:12px!important;border:none!important;padding:0!important}
+.scdesk .dropdownMenu .moreActions button{font:500 14px/1.35 'Segoe UI'!important;padding:10px 14px!important;display:flex!important;align-items:center!important;gap:6px;color:var(--d-fg)!important;border:0!important;height:auto!important}
+.scdesk .dropdownMenu .moreActions__group{border-color:var(--d-line)!important}
+.scdesk .dropdownMenu .moreActions button:hover{color:var(--d-hot)!important}
+.scdesk #content :is(.trackItem,.sound,.userItem){font-family:'Segoe UI',sans-serif!important}
+.scdesk #content :is(.sound__content,.soundTitle,.listenEngagement,.profileHeaderInfo){font-family:'Segoe UI',sans-serif!important}
+.scdesk #content :is(.soundTitle__title,.profileHeaderInfo__userName,.soundTitle__username){letter-spacing:-.025em!important;font-family:'Segoe UI',sans-serif!important}
+.scdesk #content :is(.fullHero,.profileHeader,.listenInfo__artwork,.profileHeaderBackground){border-radius:18px!important}
+.scdesk #content :is(.listenEngagement,.soundActions,.userInfo,.userItem__actions) .sc-button{border-radius:11px!important;font-family:'Segoe UI',sans-serif!important}
+.scdesk #content :is(.commentForm__wrapper,.commentForm__input,.commentForm__newCommentWrapper,.commentForm__inputContainer){border-radius:12px!important;font-family:'Segoe UI',sans-serif!important}
+.scdesk #content .g-tabs{display:flex;gap:7px;flex-wrap:wrap;border:0!important}
+.scdesk #content .g-tabs-item{margin:0!important;padding:0!important}
+.scdesk #content .g-tabs-link{border:0!important;border-radius:20px!important;color:var(--d-grey)!important;font:600 14px/20px 'Segoe UI'!important;background:var(--d-panel)!important;padding:8px 16px!important}
+.scdesk #content .g-tabs-link.active,.scdesk #content .g-tabs-link.selected,.scdesk #content .g-tabs-link[aria-current=page]{background:#ff6a30!important;color:#180e0a!important}
+.scdesk #content .g-tabs-link:hover{color:var(--d-hot)!important}
+@media(max-width:1110px){.scdesk .dk-type,.scdesk .dk-sym span{display:none}.scdesk #app .uploadButton.dk-toolbar{padding:0 9px!important}}
+@media(max-width:850px){.scdesk .dk-count,.scdesk .dk-field kbd{display:none}.scdesk .dk-hit{gap:9px}.scdesk .dk-tabs button{font-size:13px!important;padding:8px 12px!important}.scdesk .header__right{gap:1px!important}.scdesk #app .headerSearch__input{padding-right:44px!important}}
+

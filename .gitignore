@@ -1,0 +1,12 @@
+/src/dist/
+/src/app/*.exe
+/src/app/*.pdb
+/src/app/*.json
+/src/app/*.log
+/src/app/*Data/
+*.pfx
+*.p12
+*.key
+*.pem
+.env
+.vs/

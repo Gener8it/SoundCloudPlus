@@ -1,12 +1,10 @@
 *{box-sizing:border-box}
 html{background:#101012;color:#f9f9fb;font:16px/1.55 "Segoe UI Variable","Segoe UI",system-ui,sans-serif;color-scheme:dark;--hot:#ff743b}
-html[lang=ru] [lang=en],html[lang=en] [lang=ru]{display:none}
 body{max-width:1260px;padding:0 40px;margin:auto}
 header,footer,.brand,nav,.actions,.actions a,.version{display:flex;align-items:center}
 header,footer{justify-content:space-between;gap:12px}
 header{height:94px}
 a,button{font:inherit;color:inherit;text-decoration:none}
-button{border:1px solid #363638;border-radius:20px;padding:6px 15px;background:transparent;cursor:pointer}
 a:hover,button:hover{color:var(--hot)}
 .brand{font-size:23px;font-weight:750;letter-spacing:-.05em;gap:9px}
 nav,footer{color:#c1c1c7;font-weight:500;font-size:14px;gap:28px}
@@ -41,13 +39,13 @@ h2{font-size:23px;letter-spacing:-.036em;font-weight:680;line-height:1.23;margin
 .notes{display:grid;grid-template-columns:1fr 2fr;padding:35px 3%;gap:3%;background:#19191d;border-radius:22px}
 .notes a{color:#ff945e;text-decoration:underline;text-underline-offset:.2em}
 .notes h2{margin:0}
-.notes p:nth-child(n+3){margin-top:12px}
+ .notes p+p{margin-top:12px}
 footer{padding:36px 0;flex-wrap:wrap}
 @media(max-width:980px){
 body{padding:0 24px}.actions a{padding:12px 15px;font-size:14px}.hero{grid-template-columns:60% 40%}.features{gap:24px;padding:40px 1%}.features p,.notes p{font-size:15px}
 }
 @media(max-width:760px){
-body{padding:0 16px}header{height:74px}.brand{font-size:19px;gap:6px}.brand img{width:32px}nav{gap:12px;font-size:13px}nav button{padding:5px 10px}
+body{padding:0 16px}header{height:74px}.brand{font-size:19px;gap:6px}.brand img{width:32px}nav{gap:12px;font-size:13px}
 .hero{display:flex;flex-direction:column-reverse;gap:26px;padding:36px 18px;text-align:center;border-radius:21px;background:radial-gradient(ellipse 98% 52% at 70% 8%,#ad4925,transparent),#1d1c20}
 .record{width:min(72%,275px)}h1{margin-top:12px;font-size:clamp(35px,10.8vw,60px)}.intro p{font-size:17px}
 .actions,.version{justify-content:center}.actions{margin:23px 0 12px;gap:8px}.actions a{padding:12px;min-height:45px}
@@ -56,4 +54,6 @@ h2{margin:0 0 8px;font-size:21px}article svg{float:left;width:24px;height:24px;m
 footer{gap:12px;font-size:13px;padding:26px 5px}
 }
 @media(max-width:445px){.actions a{width:100%;justify-content:center}small{font-size:11px}.version{font-size:11px}nav a{font-size:12px}}
-@media(max-width:365px){nav a{display:none}}
+@media(max-width:365px){nav a:last-child{display:none}}
+
+.notes.source{margin-top:16px}

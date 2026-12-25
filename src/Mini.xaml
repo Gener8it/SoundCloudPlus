@@ -1,0 +1,60 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" FontFamily="Segoe UI" Foreground="White"  Title="SoundCloud+" WindowStartupLocation="CenterScreen" UseLayoutRounding="True" TextOptions.TextFormattingMode="Display" Width="400" Height="178" ResizeMode="NoResize" Topmost="True" WindowStyle="None" AllowsTransparency="True" Background="Transparent">
+<Window.Resources>
+<Style TargetType="Button">
+ <Setter Property="Width" Value="36"/><Setter Property="Height" Value="32"/>
+ <Setter Property="FontFamily" Value="Segoe MDL2 Assets"/><Setter Property="FontSize" Value="14"/>
+ <Setter Property="Foreground" Value="#EEEEEE"/><Setter Property="Background" Value="Transparent"/>
+ <Setter Property="Cursor" Value="Hand"/><Setter Property="Template"><Setter.Value>
+ <ControlTemplate TargetType="Button">
+ <Border Name="Surface" CornerRadius="6" Background="{TemplateBinding Background}">
+ <ContentPresenter VerticalAlignment="Center" HorizontalAlignment="Center"/></Border>
+ <ControlTemplate.Triggers>
+ <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Surface" Property="Background" Value="#393939"/></Trigger>
+ <Trigger Property="IsPressed" Value="True"><Setter TargetName="Surface" Property="Background" Value="#505050"/></Trigger>
+ <Trigger Property="IsEnabled" Value="False"><Setter Property="Opacity" Value=".36"/></Trigger>
+ </ControlTemplate.Triggers>
+ </ControlTemplate></Setter.Value></Setter>
+</Style>
+</Window.Resources>
+<Border Background="#1B1B1D" BorderThickness="1" BorderBrush="#48484A" CornerRadius="16">
+<Grid Margin="16,6,16,12">
+<Grid.RowDefinitions><RowDefinition Height="32"/><RowDefinition Height="64"/><RowDefinition Height="22"/><RowDefinition Height="40"/></Grid.RowDefinitions>
+<StackPanel Orientation="Horizontal" HorizontalAlignment="Left">
+<Image Name="Logo" Width="20" Height="20" RenderOptions.BitmapScalingMode="HighQuality"/>
+<TextBlock Text="SoundCloud+" FontWeight="SemiBold" VerticalAlignment="Center" Margin="6,0,0,2" Foreground="#E0E0E0"/>
+</StackPanel>
+<StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,0,-8,0">
+<Button Name="Pin" Content="&#xE77A;" Width="30" Foreground="#FF773B" ToolTip="[[Поверх всех окон]]"/>
+<Button Name="Tray" Width="30" FontSize="12" Content="&#xE921;" ToolTip="[[Свернуть в трей]]"/>
+<Button Name="Full" Width="30" FontSize="13" Content="&#xE740;" ToolTip="[[Открыть SoundCloud]]  (Esc)"/>
+</StackPanel>
+<Grid Grid.Row="1" VerticalAlignment="Center">
+<Grid.ColumnDefinitions><ColumnDefinition Width="68"/><ColumnDefinition/></Grid.ColumnDefinitions>
+<Rectangle RadiusX="6" RadiusY="6" Width="56" Height="56" HorizontalAlignment="Left">
+<Rectangle.Fill><ImageBrush x:Name="Cover" Stretch="UniformToFill" RenderOptions.BitmapScalingMode="HighQuality"/></Rectangle.Fill></Rectangle>
+<StackPanel Grid.Column="1" VerticalAlignment="Center">
+<TextBlock Name="Track" Text="[[Выберите трек]]" FontSize="16" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/>
+<TextBlock Name="Artist" Text="[[Откройте SoundCloud, чтобы начать]]" Margin="0,3,0,0" FontSize="13" Foreground="#B6B6BA" TextTrimming="CharacterEllipsis"/>
+</StackPanel>
+</Grid>
+<Grid Grid.Row="2" Margin="0,0,0,2">
+<TextBlock Name="Elapsed" Text="0:00" VerticalAlignment="Center" FontSize="11" Foreground="#BDBDBD"/>
+<TextBlock Name="Duration" Text="0:00" VerticalAlignment="Center" HorizontalAlignment="Right" FontSize="11" Foreground="#BDBDBD"/>
+<Grid Margin="46,0" Name="Progress"><Border Height="4" CornerRadius="2" Background="#464649"/>
+<Border Name="Played" Height="4" Width="0" CornerRadius="2" Background="#FF600F" HorizontalAlignment="Left"/></Grid>
+</Grid>
+<StackPanel Grid.Row="3" Name="Controls" Orientation="Horizontal" HorizontalAlignment="Center">
+<Button Name="Previous" Content="&#xE892;" ToolTip="[[Предыдущий]]" FontSize="17"/>
+<Button Name="Play" Margin="14,0" Height="40" Width="40" Background="#FF5900" ToolTip="[[Воспроизвести / пауза]]" Content="&#xE768;" FontSize="18"/>
+<Button Name="Next" Content="&#xE893;" ToolTip="[[Следующий]]" FontSize="17"/>
+</StackPanel>
+<Button Name="Scene" Grid.Row="3" HorizontalAlignment="Right" Width="36" Height="34" ToolTip="Spatial Audio (Ctrl + Shift + S)" ToolTipService.ShowOnDisabled="True" IsEnabled="False">
+ <Viewbox Width="22" Height="22">
+  <Canvas Width="24" Height="24">
+   <Path Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" StrokeThickness="1.7" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"
+    Data="M4.1 4.9a10.7 10.7 0 0 0 0 14.2M19.9 4.9a10.7 10.7 0 0 1 0 14.2M6.8 7.7a7 7 0 0 0 0 8.6M17.2 7.7a7 7 0 0 1 0 8.6M14.7 10.4a2.7 2.7 0 1 1 -5.4 0 2.7 2.7 0 0 1 5.4 0ZM8.8 18c.6 -2.7 5.8 -2.7 6.4 0"/>
+  </Canvas>
+ </Viewbox>
+</Button>
+<Button Name="Open" Grid.Row="3" FontFamily="Segoe UI" FontSize="13" FontWeight="SemiBold" Height="35" Width="178" Background="#D74700" Content="[[Открыть SoundCloud]]"/>
+</Grid></Border></Window>

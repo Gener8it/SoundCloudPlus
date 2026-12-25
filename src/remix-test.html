@@ -1,0 +1,99 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>SoundCloud Desktop · FX</title>
+<pre id="result">Проверка…</pre>
+<script>function notify(){}</script>
+<script src="remix-engine.js"></script>
+<script>
+(async()=>{
+ const api=remix.api,initial=api.read(),tests=[];
+ const assert=(cond,message)=>{if(!cond)throw Error(message)};
+ // Compare the entire impulse response, including the gain compensation,
+ // against the pre-EQ bass processing. Render offline only.
+ async function measure(rate,values,original=false){
+   const ctx=new OfflineAudioContext(1,Math.ceil(rate*.25),rate),src=ctx.createBufferSource();
+   src.buffer=ctx.createBuffer(1,ctx.length,rate);
+   src.buffer.getChannelData(0)[Math.round(rate*.08)]=.125;
+   let route;
+   if(original){
+     const shelf=ctx.createBiquadFilter(),level=ctx.createGain();
+     shelf.type='lowshelf';shelf.frequency.value=155;shelf.gain.value=values.bass;
+     level.gain.value=Math.pow(10,-Math.max(values.bass,0)/20);
+     src.connect(shelf).connect(level).connect(ctx.destination)
+   }else{
+     api.reset();api.configure({on:true,...values});
+     route=remix.bind(new Audio(),ctx,src,ctx.destination);
+     route.begin()
+   }
+   try{
+     assert(!api.read().error,'EQ graph');
+     src.start();
+     return (await ctx.startRendering()).getChannelData(0)
+   }finally{route?.end()}
+ }
+ async function equalizer(rate){
+   let difference=0;
+   for(const bass of [-6,-2,0,3,6]){
+     const old=await measure(rate,{bass},true),current=await measure(rate,{bass});
+     for(let i=0;i<current.length;i++)difference=Math.max(difference,Math.abs(current[i]-old[i]))
+   }
+   assert(difference<1e-6,'bass mismatch '+rate+' '+difference);
+   const response=(data,f)=>{
+     let a=0,b=0;
+     for(let i=0;i<data.length;i++){
+       const w=2*Math.PI*f*i/rate;
+       a+=data[i]*Math.cos(w);b+=data[i]*Math.sin(w)
+     }
+     return 20*Math.log10(Math.hypot(a,b)/.125)
+   };
+   for(const band of api.bands.slice(1)){
+     const audio=await measure(rate,{[band.key]:-6});
+     const db=response(audio,band.type==='highshelf'?rate*.48:band.hz);
+     assert(Math.abs(db+6)<.12,'missing EQ band '+band.key+' '+db)
+   }
+   const all=await measure(rate,Object.fromEntries(api.bands.map(b=>[b.key,6])));
+   let peak=-Infinity;
+   for(let f=20;f<rate/2;f*=1.025)peak=Math.max(peak,response(all,f));
+   assert(peak<.2&&peak>-.5,'gain compensation '+peak);
+   tests.push({rate,bassMaxDifference:difference,peak})
+ }
+ const render=async(rate,on)=>{
+   api.reset();
+   const ctx=new OfflineAudioContext(2,rate*2,rate),src=ctx.createBufferSource(),el=new Audio();
+   const pos=Math.floor(rate*.1);
+   src.buffer=ctx.createBuffer(2,rate,rate);
+   for(let c=0;c<2;c++)src.buffer.getChannelData(c)[pos]=.125;
+   const route=remix.bind(el,ctx,src,ctx.destination);
+   api.configure({on,speed:80,lock:false,wet:40,bass:0});
+   route.begin();
+   try{
+     assert(!api.read().error&&el.playbackRate===(on?.8:1)&&el.preservesPitch===!on,'speed/pitch');
+     src.start();
+     const audio=await ctx.startRendering();
+     const a=audio.getChannelData(0),b=audio.getChannelData(1);
+     let tail=0,width=0;
+     for(let i=0;i<a.length;i++){
+       assert(Math.abs(a[i])<.15&&Math.abs(b[i])<.15,'non-finite or excessive gain');
+       if(!on)assert(a[i]===(i===pos?.125:0)&&a[i]===b[i],'bypass');
+       if(i>rate*.13){tail+=a[i]**2;width+=(b[i]-a[i])**2}
+     }
+     if(on)assert(a[pos]>.09&&tail>1e-5&&width>1e-5,'missing signal or stereo decay');
+     tests.push({rate,on,tail,width})
+   }finally{route.end()}
+   assert(el.playbackRate===1&&el.preservesPitch,'restore')
+ };
+ try{
+   for(const rate of [44100,48000,96000]){await render(rate,false);await render(rate,true);await equalizer(rate)}
+   api.configure({on:true,speed:400,wet:-55,bass:15});
+   const s=api.read();
+   assert(s.speed===200&&s.wet===0&&s.bass===6,'bounds');
+   api.reset();assert(!api.read().on&&api.read().speed===100,'reset');
+   window.testResults={ok:true,tests}
+ }catch(e){window.testResults={ok:false,error:String(e),tests}}
+ finally{
+   api.configure(initial);
+   const report=document.getElementById('result');
+   if(report)report.textContent=JSON.stringify(window.testResults,null,2)
+ }
+})()
+</script>

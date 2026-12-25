@@ -7,7 +7,7 @@
 
 Your SoundCloud feed and local music in one desktop player.
 
-[**Download setup**](https://github.com/Gener8it/SoundCloudPlus/releases/latest/download/SoundCloudPlus-Setup-x64.exe)　·　[**Portable ZIP**](https://github.com/Gener8it/SoundCloudPlus/releases/latest/download/SoundCloudPlus-Windows-x64.zip)　·　[Release notes](https://github.com/Gener8it/SoundCloudPlus/releases/latest)　·　[Русский](README.ru.md)
+[**Download setup**](https://github.com/Gener8it/SoundCloudPlus/releases/latest/download/SoundCloudPlus-Setup-x64.exe)　·　[**Portable ZIP**](https://github.com/Gener8it/SoundCloudPlus/releases/latest/download/SoundCloudPlus-Windows-x64.zip)　·　[**Source ZIP**](https://github.com/Gener8it/SoundCloudPlus/releases/latest/download/SoundCloudPlus-Source.zip)　·　[Release notes](https://github.com/Gener8it/SoundCloudPlus/releases/latest)
 </div>
 
 ## Listen your way
@@ -21,11 +21,23 @@ Your SoundCloud feed and local music in one desktop player.
 
 ## Install and update
 
-Choose **Setup** for a per-user installation. For portable use, extract the entire **Windows x64 ZIP** and run `SoundCloud+.exe`. The automatic GitHub source archives contain this project page only. The player requires .NET Framework 4.8 and [Microsoft Edge WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/).
+Choose **Setup** for a per-user installation. For portable use, extract the entire **Windows x64 ZIP** and run `SoundCloud+.exe`. The player requires .NET Framework 4.8 and [Microsoft Edge WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/).
 
 The player checks GitHub Releases in the background. Use **Settings → Check for updates** or the tray menu at any time. After confirmation, it verifies the installer digest and release signature before opening setup. To stay portable, replace the extracted files with the latest ZIP while the app is closed.
 
 **Windows may report an unknown publisher.** This build is self-signed. Compare the SHA-256 of your download with `SHA256SUMS.txt` on the [release page](https://github.com/Gener8it/SoundCloudPlus/releases/latest).
+
+## Build from source
+
+On Windows x64, install PowerShell 7, the .NET 9 SDK and the .NET Framework 4.8 Developer Pack. Extract the source ZIP or clone this repository. Open PowerShell in the root of the project and run
+
+```powershell
+./src/build.ps1
+```
+
+The script compiles the player into `src/app/SoundCloud+.exe`. Leave the DLLs beside it. You can run this build without signing it. See [BUILDING.md](BUILDING.md) for the installer, dependencies and release process.
+
+The [source directory](src) contains the Windows shell, audio processing, local library, interface and translations. The [website](https://gener8it.github.io/SoundCloudPlus/) is built from [docs](docs).
 
 ## Privacy and support
 
@@ -33,4 +45,8 @@ SoundCloud runs in an embedded WebView2 session. Account data and local library 
 
 [Report an issue](https://github.com/Gener8it/SoundCloudPlus/issues/new) with your build number and steps to reproduce it. Remove personal data from screenshots and logs.
 
-SoundCloud+ is an independent, unofficial client. It is not affiliated with or endorsed by SoundCloud. This repository distributes Windows builds and documentation. The application source code is not published here.
+## License
+
+Copyright © 2026 Gener8it and SoundCloud+ contributors. The player is free software under the [GNU General Public License, version 3 only](LICENSE) (GPL-3.0-only). It comes without warranty. Third-party components retain their own [licenses and notices](BUILDING.md#dependencies).
+
+SoundCloud+ is an independent, unofficial client. It is not affiliated with or endorsed by SoundCloud.
