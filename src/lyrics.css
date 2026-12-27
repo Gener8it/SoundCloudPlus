@@ -36,9 +36,11 @@
 @media(max-width:680px){.shell .tools .icon{width:24px}.shell .tools #volume{min-width:30px}.wordFollow svg{display:none}}
 @media(max-height:400px){.wordNotice svg,.wordNotice span{display:none}.wordHeader img,.wordArt{height:32px;width:32px}.wordHeader{padding:5px 0}.wordSync .wordLine{font-size:18px;padding:6px 0}.wordSource{min-height:18px}}
 @media(prefers-reduced-motion:reduce){.wordSync .wordLine{transition:none}}
-.wordSync button.wordLine{display:grid;grid-template-columns:clamp(44px,5vw,66px) minmax(0,1fr);justify-content:start;align-items:baseline;gap:12px}
+.wordSync{--cue-width:clamp(48px,5vw,66px)}
+.wordSync.hourCues{--cue-width:72px}
+.wordSync button.wordLine{display:grid;grid-template-columns:var(--cue-width) minmax(0,1fr);justify-content:start;align-items:baseline;gap:12px}
 .wordSync .wordLine time{font:600 clamp(12px,1vw,15px)/1.3 "Segoe UI",sans-serif;font-variant-numeric:tabular-nums;letter-spacing:0;text-align:center;padding:4px 0;color:var(--muted);border-radius:8px}
 .wordSync .wordLine span{min-width:0;overflow-wrap:anywhere}
 .wordSync .wordLine[aria-current] time,.wordSync button.wordLine:hover time{background:var(--active);color:var(--tint)}
-.wordSync .wordGap{padding-left:calc(clamp(44px,5vw,66px) + 12px)}
+.wordSync .wordGap{padding-left:calc(var(--cue-width) + 12px)}
 @media(max-width:680px){.wordSync button.wordLine{gap:7px}.wordSource{text-align:center}}

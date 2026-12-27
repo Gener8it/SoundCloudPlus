@@ -3,7 +3,7 @@
 
 # SoundCloud+
 
-**Release 1.0 (Build 432) · Windows 10 / 11 x64**
+**Release 1.1 (Build 434) · Windows 10 / 11 x64**
 
 Your SoundCloud feed and local music in one desktop player.
 
@@ -14,8 +14,8 @@ Your SoundCloud feed and local music in one desktop player.
 
 - **Keep your place.** Sign in to browse recommendations, playlists, likes and the feed. Open your local library while a cloud track keeps playing.
 - **Shape the sound.** Adjust speed, reverb, bass and EQ. Try Spatial Audio or Omnitone on headphones and switch back to stereo with one click.
-- **Follow the lyrics.** When a reliable timed match is available, the current line follows playback. Click a timed line to jump to it.
-- **Bring your own music.** Import folders and see embedded artwork and track tags. Save eligible downloads in a dedicated section of the library.
+- **Follow the lyrics.** When synced lyrics are available, timestamps adjust to playback speed. Click a line to jump to it.
+- **Bring your own music.** Drag tracks or folders into Local files to see embedded artwork and tags. Save eligible downloads in a dedicated section of the library.
 - **Stay in your workflow.** Use the mini-player, tray menu, media keys and Windows taskbar controls. Optional Discord Rich Presence displays what you are listening to.
 - **Make it fit.** Choose a light or dark theme, compact layout and interface scale. English, Russian, Spanish, Brazilian Portuguese, German, French, Simplified Chinese and Japanese are available.
 

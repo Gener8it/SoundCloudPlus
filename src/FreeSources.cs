@@ -81,7 +81,7 @@ partial class Player {
   sealed class ArchiveItem {public ArchiveEntry[] files {get;set;} public bool is_dark {get;set;}}
   async Task<T> ReadProviderJson<T>(string address,CancellationToken cancel) where T:class {
     using(var request=new HttpRequestMessage(HttpMethod.Get,address)){
-      request.Headers.UserAgent.ParseAdd("SoundCloudPlus/1.0.432");
+      request.Headers.UserAgent.ParseAdd("SoundCloudPlus/1.1.434");
       using(var reply=await artistFiles.SendAsync(request,HttpCompletionOption.ResponseHeadersRead,cancel)){
         if(reply.StatusCode!=HttpStatusCode.OK||reply.Content.Headers.ContentLength>524288)throw new ArtistLinkUnavailable();
         using(var input=await reply.Content.ReadAsStreamAsync())

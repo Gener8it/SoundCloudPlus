@@ -279,6 +279,7 @@
  function renderTime(t){
    clearTimeout(nextSecond);
    if(!t||!frame.isConnected)return;
+   words.retime(t);
    const elapsed=$('#elapsed'),duration=$('#duration');
    if(elapsed.textContent!==t.displayElapsed)elapsed.textContent=t.displayElapsed;
    if(duration.textContent!==t.displayDuration)duration.textContent=t.displayDuration;
@@ -393,15 +394,30 @@
    if(records.some(r=>r.type==='childList'))labelQueue();
    if(records.some(r=>r.target===observedQueue||r.target.classList?.contains('queue')))syncQueue()
  });
+ // A slow page must never fall back to the unstyled service after a timeout.
+ let pendingSince=0;
+ const pageError=document.createElement('div');
+ pageError.className='pageError';pageError.hidden=true;
+ pageError.innerHTML='<span role="status">[[Не удалось загрузить интерфейс. Повторите попытку.]]</span><button type="button">'+icon('refresh')+'[[Обновить]]</button>';
+ pageError.querySelector('button').onclick=()=>location.reload();
+ surface.append(pageError);
+ function checkPage(){
+   const waiting=document.body.classList.contains('crossfade-iframe-active')
+     ?q('iframe.webiIframe:not(.sc-hidden):not(.desk-painted)')
+     :q('#app #content:has(.l-listen-hero,.l-user-hero,.listenContent__visual,.l-hero-banner .systemPlaylistHero):not(:has(.ds-host>.ds-page))');
+   if(!waiting)pendingSince=0;
+   else if(!pendingSince)pendingSince=Date.now();
+   pageError.hidden=!pendingSince||Date.now()-pendingSince<12000
+ }
  function tick(){
    if(!frame.isConnected)return;
    bindContent();
    const t=readTrack();if(!t)return;
-   let home=location.pathname==='/discover'||location.pathname==='/';
+   const home=location.pathname==='/'||/^\/discover\/?$/.test(location.pathname);
    html.classList.toggle('start',home);
-   if(lastPath!==location.href){lastPath=location.href;hide();slide=0;lastHero=''}
+   if(lastPath!==location.href){lastPath=location.href;hide();slide=0;lastHero='';pendingSince=0}
    if(firstLogged!==t.logged){firstLogged=t.logged;lastHero='';failedSources.clear();if(t.logged)hide()}
-   fitTrack(t);refreshSearch();
+   fitTrack(t);checkPage();refreshSearch();
    for(let filter of all('.l-collection input[placeholder="Filter"]'))filter.placeholder='[[Фильтр]]';
    for(let node of all('.mixedSelectionModule__titleText,.collectionSection__subHeading,.emptyNetworkPage__headline,.header__login,.header__signup,.uploadButton__title,.header__soundInput .uploadButton,.g-tabs-link,.listDisplayToggle__title,.l-collection h1,.searchTitle,.queue__title,.queue__clear,.collectionSection__link,.soundList__heading'))translateNode(node,node.classList.contains('g-tabs-link')?labels.get(node.pathname):null);
    const queue=q('.playControls__queue');

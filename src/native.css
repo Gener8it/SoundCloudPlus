@@ -5,6 +5,10 @@ html.scdesk.compact{--d-slot:calc(16.66667% - 16.6667px);--d-side:195px;--d-foot
 .scdesk body{padding-bottom:calc(var(--d-foot) + 35px)!important}
 .scdesk #app{margin-left:var(--d-side)!important;color:var(--d-fg)}
 .scdesk #app>.l-container.l-content{width:auto!important;max-width:none!important;min-width:0!important;padding:calc(var(--d-head) + 7px) var(--d-gap) 15px!important;margin:0!important;display:flex;flex-direction:column;box-sizing:border-box}
+/* The boot document has its own temporary banner before the live header mounts. */
+.scdesk #app>div.header:has(#header__loading),
+.scdesk #app>.l-container>.l-product-banners:empty,
+.scdesk.start #app>.l-container>.l-product-banners{display:none!important}
 .scdesk #app>.l-container>.l-product-banners{order:8;margin:24px 0!important;max-width:100%}
 .scdesk #content{min-width:0;max-width:100%;margin:0!important}
 .scdesk #app header.header{position:fixed!important;top:0!important;left:var(--d-side)!important;right:0!important;transform:none!important;display:flex!important;align-items:center;width:auto!important;min-width:0!important;height:var(--d-head)!important;background:var(--d-base)!important;color:var(--d-fg)!important;border-bottom:0!important;z-index:1000}
@@ -26,8 +30,11 @@ html.scdesk.compact{--d-slot:calc(16.66667% - 16.6667px);--d-side:195px;--d-foot
 .scdesk #content .l-fluid-fixed{width:auto!important;min-width:0!important;max-width:100%!important}
 .scdesk.start #content .l-fluid-fixed,.scdesk #content .l-collection,.scdesk #content .l-search{margin:0!important}
 .scdesk.start #content .l-main{float:none!important;width:100%!important;padding:0!important;margin:0!important;border:none!important}
-.scdesk.start #content .l-sidebar{position:relative!important;top:auto!important;width:100%!important;float:none!important;margin:28px 0!important;padding:0!important}
-.scdesk.start #content .l-sidebar>div{position:static!important;width:auto!important}
+/* Discover has a full-width gallery. Keep the extra column out of layout even
+   when its markup arrives before the navigation callback, or after a resize. */
+.scdesk.start #content :is(.l-sidebar,.l-sidebar-right,.streamSidebar),
+.scdesk #content :is(.l-mixed-modular,.l-fluid-fixed:has(.mixedModularHome,.mixedSelectionModule)) :is(.l-sidebar,.l-sidebar-right,.streamSidebar),
+.scdesk #content .l-fluid-fixed:not(:has(.stream))>.l-sidebar-right:has(.streamSidebar){display:none!important}
 .scdesk #content .mixedSelectionModule__title{padding:0!important;margin:0 0 15px!important;display:flex;align-items:center;height:auto}
 .scdesk #content .mixedSelectionModule__titleText,.scdesk #content .collectionSection__subHeading{font:700 23px/1.26 'Segoe UI',sans-serif!important;letter-spacing:-.7px!important;color:var(--d-fg)!important}
 .scdesk #content .mixedSelectionModule{margin:0 0 27px!important;padding:0!important;min-width:0}
@@ -151,10 +158,6 @@ html.scdesk.compact{--d-slot:calc(16.66667% - 16.6667px);--d-side:195px;--d-foot
 .scdesk .mixedSelectionModule__titleText{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
 .scdesk .desk-modal #content{pointer-events:none}
 .scdesk.desk-modal{overflow:hidden!important}
-.scdesk.start #content .l-fluid-fixed>.l-sidebar-right{position:static!important;inset:auto!important;clear:both!important;float:none!important;margin:26px 0!important;height:auto!important;width:100%!important;padding:0!important}
-.scdesk.start #content .l-sidebar-right .streamSidebar{position:static!important;inset:auto!important;transform:none!important;display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:22px;max-width:100%;width:100%!important}
-.scdesk.start #content .l-sidebar-right .streamSidebar:before,.scdesk.start #content .l-sidebar-right .streamSidebar:after,.scdesk.start #content .l-sidebar-right .streamSidebar>div:empty{display:none!important}
-.scdesk.start #content .l-sidebar-right .streamSidebar>*{min-width:0}
 .scdesk .l-product-banners .l-container{min-width:0!important;max-width:100%!important;width:100%!important}
 .scdesk #app .playControls{left:0!important;right:0!important;margin:0!important;width:100%!important}
 .scdesk #app .playControls__inner{left:0!important;right:0!important;position:fixed!important;bottom:0!important;width:100%!important}
@@ -204,13 +207,14 @@ html.scdesk[data-deck=strip] #sound-desk{position:fixed;inset:0;z-index:21474836
 @media(max-height:112px){
  html.scdesk #sound-desk{position:fixed;inset:0;z-index:2147483647;--d-foot:100vh;--page-visibility:hidden}
 }
-/* Keep the player interactive while a newly mounted view gets its desk layout.
-   The timeout leaves unsupported templates accessible if the service changes. */
-.scdesk #app #content:has(.l-listen-hero,.l-user-hero,.listenContent__visual,.l-hero-banner .systemPlaylistHero):not(:has(.ds-host>.ds-page)),
+/* Never reveal the stock toolbar while the controls are being attached. */
 .scdesk #app #content .l-search:not(:has(.dk-results)),
 .scdesk #app header.header .headerSearch:has(input):not(:has(.dk-field)),
-.scdesk #app header.header :is(.header__userNavActivitiesButton,.header__userNavMessagesButton,.header__moreButton,.header__right .uploadButton):not(.dk-toolbar),
-.scdesk body.crossfade-iframe-active iframe.webiIframe:not(.desk-painted){
- opacity:0;animation:desk-show-original 0s 4s forwards
+.scdesk #app header.header :is(.header__userNavActivitiesButton,.header__userNavMessagesButton,.header__moreButton,.header__right .uploadButton):not(.dk-toolbar){
+ opacity:0!important;pointer-events:none!important
 }
-@keyframes desk-show-original{to{opacity:1}}
+/* Keep layout measurements available to the waveform while the page mounts. */
+.scdesk #app #content:has(.l-listen-hero,.l-user-hero,.listenContent__visual,.l-hero-banner .systemPlaylistHero):not(:has(.ds-host>.ds-page)),
+.scdesk body.crossfade-iframe-active iframe.webiIframe:not(.desk-painted){
+ opacity:0!important;pointer-events:none!important
+}

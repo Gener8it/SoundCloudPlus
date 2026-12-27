@@ -122,7 +122,7 @@ partial class Player {
     for(int hops=0;hops<5;hops++){
       if(!FileDestination(provider,file,link.IdnHost))throw new ArtistLinkUnavailable();
       using(var request=new HttpRequestMessage(HttpMethod.Get,file)){
-        request.Headers.UserAgent.ParseAdd("SoundCloudPlus/1.0.432");
+        request.Headers.UserAgent.ParseAdd("SoundCloudPlus/1.1.434");
         using(var response=await artistFiles.SendAsync(request,HttpCompletionOption.ResponseHeadersRead,cancel)){
           int status=(int)response.StatusCode;
           if((status==301||status==302||status==303||status==307||status==308)&&response.Headers.Location!=null){

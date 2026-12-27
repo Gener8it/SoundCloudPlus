@@ -112,7 +112,10 @@ partial class Player {
    try{
      if(core!=null&&new Uri(core.Source).Host=="soundcloud.com"){
        var result=await web.ExecuteScriptAsync(shell);
-       if(result=="null"&&!closing){Failure(T("Не удалось загрузить интерфейс. Повторите попытку."));return false;}
+       if(result!="true"){
+         if(!closing)Failure(T("Не удалось загрузить интерфейс. Повторите попытку."));
+         return false;
+       }
      }
      return true;
    }catch{if(!closing)Failure(T("Не удалось открыть интерфейс. Повторите попытку."));return false;}

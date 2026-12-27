@@ -1,6 +1,10 @@
 .scdesk body{padding:0!important;overflow:hidden}
 .shell main{inset:0 0 var(--d-foot);padding-top:0;container-type:inline-size}
 .library{max-width:1280px;margin:auto}
+.localDrop{position:fixed;inset:14px 14px calc(var(--d-foot) + 14px);z-index:1100;pointer-events:none;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:12px;padding:20px;border:2px dashed var(--tint);border-radius:20px;background:color-mix(in srgb,var(--panel) 94%,transparent);backdrop-filter:blur(8px)}
+.localDrop svg{width:44px;height:44px;color:var(--tint)}
+.localDrop strong{font-size:clamp(18px,2.4vw,28px);line-height:1.2}
+.localDrop small{font-size:13px;color:var(--muted)}
 .localTop,.localHeading,.localBar,.localAdd,.localTop button,.localHeading label,.localRow,.pick,.lcIcon{display:flex;align-items:center}
 .localTop,.localHeading{justify-content:space-between;gap:15px}
 .localTop{height:72px;border-bottom:1px solid var(--edge)}

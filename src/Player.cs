@@ -18,10 +18,10 @@ using Microsoft.Web.WebView2.Core;
 using Forms=System.Windows.Forms;
 [assembly:AssemblyTitle("SoundCloud+")]
 [assembly:AssemblyProduct("SoundCloud+")]
-[assembly:AssemblyFileVersion("1.0.432.0")]
-[assembly:AssemblyInformationalVersion("Release 1.0 (Build 432)")]
+[assembly:AssemblyFileVersion("1.1.434.0")]
+[assembly:AssemblyInformationalVersion("Release 1.1 (Build 434)")]
 [assembly:AssemblyDescription("Unofficial SoundCloud desktop player")]
-[assembly:AssemblyVersion("1.0.432.0")]
+[assembly:AssemblyVersion("1.1.434.0")]
 
 partial class Player {
   const string Home="https://soundcloud.com/discover";

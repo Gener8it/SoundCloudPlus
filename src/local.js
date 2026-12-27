@@ -49,6 +49,36 @@
  $('.localTop').append(brand);brand.onclick=()=>send('back');
  const add=document.createElement('div');add.className='localAdd';add.innerHTML='<button data-act="files">'+icon('add')+'[[Добавить файлы]]</button><button data-act="folder">'+icon('folder')+'[[Добавить папку]]</button>';
  const search=$('#filter'),rows=$('#rows'),volume=$('#volume'),seek=$('#seek');
+ const dropHint=document.createElement('div');
+ dropHint.className='localDrop';dropHint.hidden=true;
+ dropHint.innerHTML=icon('folder')+'<strong>[[Перетащите сюда треки или папки]]</strong><small>MP3 · FLAC · WAV · M4A · AAC · OGG · OPUS</small>';
+ $('.shell').append(dropHint);
+ let dragTimeout;
+ function clearDrop(){clearTimeout(dragTimeout);dropHint.hidden=true}
+ function canDrop(e){
+   const deck=document.documentElement.dataset.deck;
+   return e.isTrusted&&e.dataTransfer?.types.includes('Files')&&!busy&&!detail.open&&(deck==='full'||deck==='page')
+ }
+ function dragOver(e){
+   e.preventDefault();
+   if(!canDrop(e)){clearDrop();if(e.dataTransfer)e.dataTransfer.dropEffect='none';return}
+   e.dataTransfer.dropEffect='copy';
+   dropHint.hidden=false;clearTimeout(dragTimeout);
+   dragTimeout=setTimeout(clearDrop,1200)
+ }
+ window.addEventListener('dragenter',dragOver);
+ window.addEventListener('dragover',dragOver);
+ window.addEventListener('dragleave',e=>{if(!e.relatedTarget)clearDrop()});
+ window.addEventListener('dragend',clearDrop);
+ window.addEventListener('blur',clearDrop);
+ window.addEventListener('drop',e=>{
+   e.preventDefault();clearDrop();
+   if(!canDrop(e))return;
+   const files=Array.from(e.dataTransfer.files);
+   if(!files.length){toast('[[Новых аудиофайлов нет]]');return}
+   try{chrome.webview.postMessageWithAdditionalObjects('drop',files)}
+   catch{toast('[[Не удалось обновить медиатеку]]')}
+ });
  const clock=n=>{n=Math.max(0,Math.floor(n||0));return (n>=3600?Math.floor(n/3600)+':':'')+String(Math.floor(n/60)%60).padStart(2,'0')+':'+String(n%60).padStart(2,'0')};
  audio.addEventListener('loadedmetadata',()=>{if(current&&Number.isFinite(audio.duration))current.seconds=audio.duration});
  const engine=window[Symbol.for('sounddesk.spatial')];
@@ -214,6 +244,7 @@
  window.addEventListener('desk-scene-state',paint);
  chrome.webview.addEventListener('message',({data:m})=>{
    if(m.layout&&m.layout!==document.documentElement.dataset.deck){
+     clearDrop();
      document.documentElement.dataset.deck=m.layout;
      paint()
    }
@@ -228,7 +259,9 @@
      const ids=new Set(items.map(t=>t.id));
      if(!current||!queue.length)reorder(items,current?.id);
      else queue=queue.filter(id=>ids.has(id)).concat(items.filter(t=>!oldIds.has(t.id)&&(!downloadQueue||t.downloaded)).map(t=>t.id));
-     render();send('sync')
+     if(m.imported){selectSection(false);toast('[[Добавлено]] · '+m.imported)}
+     else render();
+     send('sync')
    }
    if(m.showDownloads)selectSection(true);
    if(m.light!=null){document.documentElement.classList.toggle('dlight',m.light);$('.shell').classList.toggle('light',m.light)}

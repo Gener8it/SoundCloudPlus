@@ -57,8 +57,15 @@ partial class Player {
      foreach(var file in files)if(formats.ContainsKey(Path.GetExtension(file)))yield return file;
    }
  }
+ static IEnumerable<string> ImportPaths(IEnumerable<string> paths){
+   foreach(string path in paths.Distinct(StringComparer.OrdinalIgnoreCase)){
+     if(string.IsNullOrEmpty(path)||!Regex.IsMatch(path,@"^[A-Za-z]:\\"))continue;
+     if(!Directory.Exists(path)){yield return path;continue;}
+     foreach(string file in AudioFiles(path))yield return file;
+   }
+ }
  // Shell metadata is optional. The only persisted file references are in the private catalog.
- Task<List<LocalItem>> Scan(string[] paths,string folder){
+ Task<List<LocalItem>> Scan(string[] paths){
    var result=new TaskCompletionSource<List<LocalItem>>(TaskCreationOptions.RunContinuationsAsynchronously);
    var known=new HashSet<string>(library.Select(t=>t.file),StringComparer.OrdinalIgnoreCase);
    var worker=new Thread(()=>{
@@ -66,7 +73,7 @@ partial class Player {
        object shell=null;
        
        var add=new List<LocalItem>();
-       foreach(var file in folder==null?(IEnumerable<string>)paths:AudioFiles(folder)){
+       foreach(var file in ImportPaths(paths)){
          if(!Supported(file)||!known.Add(file)||!File.Exists(file))continue;
          try{add.Add(ReadInfo(file,Guid.NewGuid().ToString("N"),Revision(new FileInfo(file)),ref shell));}
          catch(IOException){}catch(UnauthorizedAccessException){}
@@ -80,31 +87,31 @@ partial class Player {
  void DiskSend(object message){
    if(!closing&&disk?.CoreWebView2?.Source==LibraryOrigin)disk.CoreWebView2.PostWebMessageAsJson(diskJson.Serialize(message));
  }
- void SendCatalog(){
-   DiskSend(new {items=library.Select(t=>new {t.id,downloaded=!string.IsNullOrEmpty(t.source),t.title,t.artist,t.seconds,t.album,t.albumArtist,t.genre,t.composer,t.comment,t.publisher,t.copyright,t.remixer,t.isrc,t.key,t.year,t.track,t.tracks,t.disc,t.discs,t.bpm,t.bitrate,t.hz,t.artwork,t.revision,format=Path.GetExtension(t.file).Substring(1).ToUpperInvariant()}).ToArray()});
+ void SendCatalog(int imported=0){
+   DiskSend(new {imported,items=library.Select(t=>new {t.id,downloaded=!string.IsNullOrEmpty(t.source),t.title,t.artist,t.seconds,t.album,t.albumArtist,t.genre,t.composer,t.comment,t.publisher,t.copyright,t.remixer,t.isrc,t.key,t.year,t.track,t.tracks,t.disc,t.discs,t.bpm,t.bitrate,t.hz,t.artwork,t.revision,format=Path.GetExtension(t.file).Substring(1).ToUpperInvariant()}).ToArray()});
  }
- async Task AddMusic(bool folder){
+ async Task AddMusic(bool folder,string[] paths=null){
    if(importing)return;
    importing=true;
    try{
-     string dir=null;string[] paths=null;
      if(folder){
        using(var d=new Forms.FolderBrowserDialog{Description=T("Добавить папку"),ShowNewFolderButton=false}){
          if(d.ShowDialog(new FormsOwner(main))!=Forms.DialogResult.OK)return;
-         dir=d.SelectedPath;
+         paths=new[]{d.SelectedPath};
        }
-     }else{
+     }else if(paths==null){
        var picker=new Microsoft.Win32.OpenFileDialog{Title=T("Добавить файлы"),Multiselect=true,
          Filter=T("Локальные файлы")+"|"+string.Join(";",formats.Keys.Select(x=>"*"+x))};
        if(picker.ShowDialog(main)!=true)return;
        paths=picker.FileNames;
      }
      DiskSend(new {busy=true});
-     var additions=await Scan(paths,dir);
+     var additions=await Scan(paths);
      if(closing)return;
-     if(additions.Count==0){DiskSend(new {notice=T("Новых аудиофайлов нет")});return;}
      var known=new HashSet<string>(library.Select(t=>t.file),StringComparer.OrdinalIgnoreCase);
-     CommitCatalog(library.Concat(additions.Where(t=>known.Add(t.file))).ToList());SendCatalog();
+     additions.RemoveAll(t=>known.Contains(t.file));
+     if(additions.Count==0){DiskSend(new {notice=T("Новых аудиофайлов нет")});return;}
+     CommitCatalog(library.Concat(additions).ToList());SendCatalog(additions.Count);
    }finally{importing=false;DiskSend(new {busy=false});}
  }
  class FormsOwner:Forms.IWin32Window{
@@ -167,6 +174,13 @@ partial class Player {
        if(msg=="sync")await Sync();
      }
      if(!onDisk)return;
+     if(msg=="drop"){
+       // Only the isolated library can submit native File objects. Never accept paths in JSON.
+       var paths=e.AdditionalObjects?.OfType<CoreWebView2File>().Select(file=>file.Path).ToArray();
+       if(paths!=null&&paths.Length>0)await AddMusic(false,paths);
+       else DiskSend(new {notice=T("Новых аудиофайлов нет")});
+       return;
+     }
      if(msg=="download-folder"){
        Directory.CreateDirectory(DownloadFolder());
        System.Diagnostics.Process.Start("explorer.exe","\""+DownloadFolder()+"\"");

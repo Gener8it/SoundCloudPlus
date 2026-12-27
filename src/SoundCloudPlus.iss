@@ -3,8 +3,8 @@
 [Setup]
 AppId={{1D242E5E-C430-4899-A62E-2C9BC4602384}
 AppName=SoundCloud+
-AppVersion=Release 1.0 (Build 432)
-AppVerName=SoundCloud+ Release 1.0 (Build 432)
+AppVersion=Release 1.1 (Build 434)
+AppVerName=SoundCloud+ Release 1.1 (Build 434)
 AppPublisher=SoundCloud+ (unofficial desktop player)
 VersionInfoVersion={#Version}
 VersionInfoDescription=SoundCloud+ Setup (unofficial desktop player)
@@ -18,7 +18,7 @@ DisableDirPage=auto
 DisableWelcomePage=no
 DisableReadyPage=no
 WizardStyle=modern
-UninstallDisplayName=SoundCloud+ Release 1.0 (Build 432)
+UninstallDisplayName=SoundCloud+ Release 1.1 (Build 434)
 UninstallDisplayIcon={app}\{#Player}
 PrivilegesRequired=lowest
 ArchitecturesAllowed=x64compatible

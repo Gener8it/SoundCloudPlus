@@ -7,7 +7,8 @@
    style.id='desk-first-paint';
    style.textContent='html:not(.desk-loaded){background:#101012!important}html:not(.desk-loaded) body{opacity:0!important;pointer-events:none!important}';
    document.head.append(style);
-   setTimeout(()=>style.remove(),15000);
+   // Only the completed desktop shell releases this guard. On failure the
+   // native retry screen stays available, including on slow connections.
    return true
  };
  if(!mount()){

@@ -4,7 +4,27 @@ const words=(()=>{
  let identity='',request='',serial=0,waiting=0,watch=0,alarm=0,lines=[],nodes=[],active=-2,follow=true;
  const stamp=t=>[t.path,t.title,t.artist,t.duration].join('\n');
  const open=()=>mode==='words'&&!panel.hidden;
- const timecode=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
+ let shownRate=0;
+ function timecode(t){
+   const n=Math.floor(t),pad=x=>String(x).padStart(2,'0');
+   return (n>=3600?Math.floor(n/3600)+':':'')+pad(Math.floor(n/60)%60)+':'+pad(n%60)
+ }
+ // Keep cached cues, highlighting and seeking on the original media timeline.
+ // Only the labels on the player clock change when the speed changes.
+ function retime(t){
+   if(!lines.length||!open())return;
+   const rate=t.rate>=.5&&t.rate<=2?t.rate:1;
+   if(rate===shownRate)return;
+   shownRate=rate;
+   $('#lyricScroll').classList.toggle('hourCues',lines[lines.length-1].at/rate>=3600);
+   lines.forEach((line,i)=>{
+     if(!line.text)return;
+     const node=nodes[i],label=timecode(line.at/rate);
+     node.firstElementChild.textContent=label;
+     node.title='[[Перейти к]] '+label;
+     node.setAttribute('aria-label',label+' · '+line.text)
+   })
+ }
  function reset(){
    clearTimeout(waiting);clearTimeout(alarm);clearInterval(watch);
    if(request)send('lyrics:stop');
@@ -15,6 +35,9 @@ const words=(()=>{
  function position(){
    // Prefer the active media clock. Some streams expose only a timeline in the player.
    const duration=sec(now.duration),elapsed=sec(q('.playbackTimeline__timePassed [aria-hidden=true]')?.textContent?.trim()||now.elapsed);
+   const clock=window[Symbol.for('sounddesk.spatial')]?.remix?.read();
+   if(clock?.position>=0&&Math.abs(clock.position-elapsed)<2&&(!clock.length||Math.abs(clock.length-duration)<2))
+     return clock.position;
    for(const audio of all('audio,video')){
      if(Number.isFinite(audio.duration)&&Math.abs(audio.duration-duration)<2&&Math.abs(audio.currentTime-elapsed)<2)
        return audio.currentTime
@@ -82,18 +105,15 @@ const words=(()=>{
      el.className='wordLine';
      if(!l.text)el.classList.add('wordGap');
      if(synced&&l.text){
-       el.dataset.act='word-jump';el.dataset.index=i;el.title='[[Перейти к]] '+timecode(l.at);
-       el.setAttribute('aria-label',timecode(l.at)+' · '+l.text)
-     }
-     if(synced&&l.text){
-       const time=document.createElement('time');time.textContent=timecode(l.at);time.setAttribute('aria-hidden','true');
+       el.dataset.act='word-jump';el.dataset.index=i;
+       const time=document.createElement('time');time.setAttribute('aria-hidden','true');
        const text=document.createElement('span');text.textContent=l.text;el.append(time,text)
      }else el.textContent=l.text|| (synced?'•••':'');
      list.append(el);return el
    });
    area.append(list);area.scrollTop=0;
    if(!synced)return;
-   lines=result.lines;
+   lines=result.lines;shownRate=0;retime(readTrack()||now);
    for(const event of ['wheel','touchstart','pointerdown'])area.addEventListener(event,e=>{
      if(event!=='pointerdown'||e.target===area)following(false)
    },{passive:true});
@@ -151,10 +171,10 @@ const words=(()=>{
    }
  }
  function jumpTo(index){
-   const line=lines[index],total=sec(now.duration);if(!line||!total)return;
+   const line=lines[index],total=now.totalSeconds*now.rate||sec(now.duration);if(!line||!total)return;
    if(control('seek',line.at*1000/total)){following(true);setTimeout(()=>trackTime(true),180)}
    else toast('[[Перемотка пока недоступна]]')
  }
  window.addEventListener('resize',()=>{if(open()&&follow&&lines.length)center(true)});
- return {toggle,update,reset,jumpTo,retry:()=>load(readTrack()||now,true),follow:()=>following(!follow)}
+ return {toggle,update,reset,retime,jumpTo,retry:()=>load(readTrack()||now,true),follow:()=>following(!follow)}
 })();
